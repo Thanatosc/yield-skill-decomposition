@@ -1,0 +1,103 @@
+state_fips,county_code,county_fips,county_name,asd_abbr,asd_number,asd_name,quickstats_asd_code_expected
+17,001,17001,Adams,W,3,West,30
+17,003,17003,Alexander,SW,8,Southwest,80
+17,005,17005,Bond,WSW,6,West Southwest,60
+17,007,17007,Boone,NE,2,Northeast,20
+17,009,17009,Brown,W,3,West,30
+17,011,17011,Bureau,NW,1,Northwest,10
+17,013,17013,Calhoun,WSW,6,West Southwest,60
+17,015,17015,Carroll,NW,1,Northwest,10
+17,017,17017,Cass,WSW,6,West Southwest,60
+17,019,17019,Champaign,E,5,East,50
+17,021,17021,Christian,WSW,6,West Southwest,60
+17,023,17023,Clark,ESE,7,East Southeast,70
+17,025,17025,Clay,ESE,7,East Southeast,70
+17,027,17027,Clinton,SW,8,Southwest,80
+17,029,17029,Coles,ESE,7,East Southeast,70
+17,031,17031,Cook,NE,2,Northeast,20
+17,033,17033,Crawford,ESE,7,East Southeast,70
+17,035,17035,Cumberland,ESE,7,East Southeast,70
+17,037,17037,De Kalb,NE,2,Northeast,20
+17,039,17039,De Witt,C,4,Central,40
+17,041,17041,Douglas,ESE,7,East Southeast,70
+17,043,17043,Du Page,NE,2,Northeast,20
+17,045,17045,Edgar,ESE,7,East Southeast,70
+17,047,17047,Edwards,SE,9,Southeast,90
+17,049,17049,Effingham,ESE,7,East Southeast,70
+17,051,17051,Fayette,ESE,7,East Southeast,70
+17,053,17053,Ford,E,5,East,50
+17,055,17055,Franklin,SE,9,Southeast,90
+17,057,17057,Fulton,W,3,West,30
+17,059,17059,Gallatin,SE,9,Southeast,90
+17,061,17061,Greene,WSW,6,West Southwest,60
+17,063,17063,Grundy,NE,2,Northeast,20
+17,065,17065,Hamilton,SE,9,Southeast,90
+17,067,17067,Hancock,W,3,West,30
+17,069,17069,Hardin,SE,9,Southeast,90
+17,071,17071,Henderson,W,3,West,30
+17,073,17073,Henry,NW,1,Northwest,10
+17,075,17075,Iroquois,E,5,East,50
+17,077,17077,Jackson,SW,8,Southwest,80
+17,079,17079,Jasper,ESE,7,East Southeast,70
+17,081,17081,Jefferson,SE,9,Southeast,90
+17,083,17083,Jersey,WSW,6,West Southwest,60
+17,085,17085,Jo Daviess,NW,1,Northwest,10
+17,087,17087,Johnson,SW,8,Southwest,80
+17,089,17089,Kane,NE,2,Northeast,20
+17,091,17091,Kankakee,E,5,East,50
+17,093,17093,Kendall,NE,2,Northeast,20
+17,095,17095,Knox,W,3,West,30
+17,097,17097,Lake,NE,2,Northeast,20
+17,099,17099,La Salle,NE,2,Northeast,20
+17,101,17101,Lawrence,ESE,7,East Southeast,70
+17,103,17103,Lee,NW,1,Northwest,10
+17,105,17105,Livingston,E,5,East,50
+17,107,17107,Logan,C,4,Central,40
+17,109,17109,McDonough,W,3,West,30
+17,111,17111,McHenry,NE,2,Northeast,20
+17,113,17113,McLean,C,4,Central,40
+17,115,17115,Macon,C,4,Central,40
+17,117,17117,Macoupin,WSW,6,West Southwest,60
+17,119,17119,Madison,WSW,6,West Southwest,60
+17,121,17121,Marion,ESE,7,East Southeast,70
+17,123,17123,Marshall,C,4,Central,40
+17,125,17125,Mason,C,4,Central,40
+17,127,17127,Massac,SE,9,Southeast,90
+17,129,17129,Menard,C,4,Central,40
+17,131,17131,Mercer,NW,1,Northwest,10
+17,133,17133,Monroe,SW,8,Southwest,80
+17,135,17135,Montgomery,WSW,6,West Southwest,60
+17,137,17137,Morgan,WSW,6,West Southwest,60
+17,139,17139,Moultrie,ESE,7,East Southeast,70
+17,141,17141,Ogle,NW,1,Northwest,10
+17,143,17143,Peoria,C,4,Central,40
+17,145,17145,Perry,SW,8,Southwest,80
+17,147,17147,Piatt,E,5,East,50
+17,149,17149,Pike,WSW,6,West Southwest,60
+17,151,17151,Pope,SE,9,Southeast,90
+17,153,17153,Pulaski,SW,8,Southwest,80
+17,155,17155,Putnam,NW,1,Northwest,10
+17,157,17157,Randolph,SW,8,Southwest,80
+17,159,17159,Richland,ESE,7,East Southeast,70
+17,161,17161,Rock Island,NW,1,Northwest,10
+17,163,17163,St. Clair,SW,8,Southwest,80
+17,165,17165,Saline,SE,9,Southeast,90
+17,167,17167,Sangamon,WSW,6,West Southwest,60
+17,169,17169,Schuyler,W,3,West,30
+17,171,17171,Scott,WSW,6,West Southwest,60
+17,173,17173,Shelby,ESE,7,East Southeast,70
+17,175,17175,Stark,C,4,Central,40
+17,177,17177,Stephenson,NW,1,Northwest,10
+17,179,17179,Tazewell,C,4,Central,40
+17,181,17181,Union,SW,8,Southwest,80
+17,183,17183,Vermilion,E,5,East,50
+17,185,17185,Wabash,SE,9,Southeast,90
+17,187,17187,Warren,W,3,West,30
+17,189,17189,Washington,SW,8,Southwest,80
+17,191,17191,Wayne,SE,9,Southeast,90
+17,193,17193,White,SE,9,Southeast,90
+17,195,17195,Whiteside,NW,1,Northwest,10
+17,197,17197,Will,NE,2,Northeast,20
+17,199,17199,Williamson,SW,8,Southwest,80
+17,201,17201,Winnebago,NW,1,Northwest,10
+17,203,17203,Woodford,C,4,Central,40

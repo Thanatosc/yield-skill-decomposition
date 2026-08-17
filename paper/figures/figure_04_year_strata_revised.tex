@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ordinary}{HTML}{0077BB}
+\definecolor{lowertail}{HTML}{CC3311}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small]
+\node[anchor=west,font=\bfseries] at (0,8.20) {Figure 4};
+\node[anchor=west,font=\itshape] at (0,7.75) {Descriptive S3 error by outcome stratum};
+\begin{axis}[
+  width=18cm,height=8.0cm,
+  ybar,/pgf/bar width=12pt,
+  ymin=0,ymax=48,
+  ylabel={Mean S3 RMSE (original yield scale)},
+  symbolic x coords={IACorn,IASoy,ILCorn,ILSoy},
+  xtick=data,
+  xticklabels={Iowa corn,Iowa soybeans,Illinois corn,Illinois soybeans},
+  x tick label style={rotate=12,anchor=east},
+  ymajorgrids=true,
+  grid style={gray!25},
+  axis line style={black!65},
+  tick style={black!65},
+  legend style={draw=none,at={(0.5,1.03)},anchor=south,legend columns=2},
+]
+\addplot[fill=ordinary,draw=black!60] coordinates {(IACorn,15.2412) (IASoy,4.7402) (ILCorn,18.9762) (ILSoy,5.5574)};
+\addplot[fill=lowertail,draw=black!60] coordinates {(IACorn,36.6028) (IASoy,9.9708) (ILCorn,42.9565) (ILSoy,11.3191)};
+\legend{Ordinary,Lower tail}
+\end{axis}
+\node[anchor=north west,text width=18cm,font=\scriptsize] at (0,-2.05) {Note. Bars average 25 model-seed cells. Outer-training anomalies set the 10th-percentile threshold; held-out observed yields assign district-year cells to the outcome stratum only after prediction.};
+\end{tikzpicture}
+\end{document}

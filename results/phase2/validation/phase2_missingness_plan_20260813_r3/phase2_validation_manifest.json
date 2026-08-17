@@ -1,0 +1,27 @@
+{
+  "format": "phase2-validation-manifest-v1",
+  "generated_at": "2026-08-17T04:33:12.098082+00:00",
+  "core_run": "phase2_formal_plan_20260813_r2",
+  "sensitivity_run": "phase2_missingness_plan_20260813_r3",
+  "core_checks_passed": true,
+  "sensitivity_checks_passed": true,
+  "direction_comparison_rows": 390,
+  "direction_conflict_rows": 25,
+  "direction_conflict_ci_patterns": {
+    "both_exclude_zero": 20,
+    "sensitivity_cross_zero_only": 4,
+    "primary_cross_zero_only": 1
+  },
+  "figure_created": true,
+  "figure_file": "phase2_direction_conflicts.svg",
+  "outputs": [
+    "phase2_core_contrast_summary.csv",
+    "phase2_dataset_model_s3_summary.csv",
+    "phase2_direction_conflicts.svg",
+    "phase2_direction_conflicts_enriched.csv",
+    "phase2_fallacy_scan.csv",
+    "phase2_sensitivity_contrast_summary.csv",
+    "phase2_validation_manifest.json",
+    "phase2_validation_report.md"
+  ]
+}

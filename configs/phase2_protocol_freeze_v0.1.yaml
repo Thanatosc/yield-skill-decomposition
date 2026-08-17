@@ -1,0 +1,178 @@
+protocol_version: "0.1"
+stage: phase2_full_analysis
+status: frozen_before_phase2_data_acquisition_and_formal_result_computation
+frozen_at_local: "2026-08-12"
+parent_protocol: docs/protocol_freeze_v0.2.md
+phase1_evidence:
+  kill_test_run: results/phase1/run_iowa_corn_formal_20260812
+  weather_sensitivity_run: results/phase1/run_iowa_corn_weather_multipoint_20260812
+  decision: go_with_weather_representation_gate_passed
+
+scope:
+  confirmatory_states:
+    - {state_alpha: IA, state_fips: "19", name: Iowa}
+    - {state_alpha: IL, state_fips: "17", name: Illinois}
+  confirmatory_crops:
+    - {commodity_desc: CORN, util_practice_desc: GRAIN, unit_desc: BU / ACRE}
+    - {commodity_desc: SOYBEANS, util_practice_desc: ALL UTILIZATION PRACTICES, unit_desc: BU / ACRE}
+  years: [2000, 2024]
+  spatial_unit: county
+  observed_targets_only: true
+  target_imputation: prohibited
+  extension_states: exploratory_only_after_confirmatory_run
+  extension_crops: exploratory_only_after_confirmatory_run
+
+weather:
+  product: Daymet_Daily_V4R1_2129
+  version: "4.1"
+  doi: 10.3334/ORNLDAAC/2129
+  collection_concept_id: C2532426483-ORNL_CLOUD
+  variables: [prcp, srad, tmax, tmin, vp]
+  omitted_variables:
+    dayl: deterministic_from_location_and_day_and_not_needed_in_primary_feature_set
+    swe: outside_frozen_growing_season_windows_and_not_needed_in_primary_feature_set
+  primary_representation: exact_county_polygon_area_weighted_daymet_grid
+  grid:
+    projection: daymet_north_america_lambert_conformal_conic
+    semi_major_axis_m: 6378137.0
+    inverse_flattening: 298.257223563
+    standard_parallels_deg: [25.0, 60.0]
+    latitude_of_projection_origin_deg: 42.5
+    longitude_of_central_meridian_deg: -100.0
+    false_easting_m: 0.0
+    false_northing_m: 0.0
+    cell_size_m: 1000.0
+    cell_footprint: square_centered_on_x_y_coordinate
+  county_polygon:
+    required_vintage: "2024"
+    required_authority: U.S._Census_Bureau
+    required_fields: [STATEFP, COUNTYFP, GEOID, NAME]
+    geometry_validation: required
+    source_checksum: required_before_formal_run
+  weighting:
+    rule: intersection_area_of_projected_county_polygon_and_daymet_grid_cell
+    denominator: sum_of_valid_intersection_areas_for_county
+    zero_area_cells: excluded
+    normalize_to_one: true
+    minimum_county_grid_coverage_fraction: 0.995
+    maximum_weight_sum_error: 1.0e-10
+  missing_grid_policy:
+    fail_if_any_positive_weight_cell_is_missing_on_any_required_day: true
+    no_spatial_or_temporal_imputation: true
+  aggregation_order:
+    - area_weight_daily_grid_values_to_county_daily_values
+    - derive_daily_gdd_and_extreme_heat_from_county_daily_tmax_and_tmin
+    - aggregate_frozen_growing_season_windows_to_county_year_features
+  crop_area_weighted_weather:
+    role: optional_sensitivity_not_primary
+    permitted_source: USDA_NASS_Cropland_Data_Layer
+    reason_not_primary: annual_crop_mask_availability_and_measurement_error_would_change_sample_and_scope
+  representative_point_role: sensitivity_only
+  five_point_mean_role: phase1_sensitivity_only
+
+features:
+  excluded:
+    - county_fips_one_hot
+    - state_or_district_one_hot
+    - historical_yield_lags
+    - target_derived_features_outside_fold_local_detrending
+  temporal: [calendar_year]
+  static_coordinates: [county_internal_latitude, county_internal_longitude]
+  windows:
+    - {name: early, yday: [91, 151]}
+    - {name: vegetative, yday: [152, 212]}
+    - {name: reproductive, yday: [213, 273]}
+    - {name: late, yday: [274, 304]}
+  aggregations:
+    prcp: sum
+    tmax: mean
+    tmin: mean
+    srad: mean
+    vp: mean
+  derived:
+    - {name: gdd_base10_cap30, aggregation: sum_by_window}
+    - {name: extreme_heat_days_tmax_ge_35, aggregation: sum_by_window}
+
+models:
+  confirmatory: [ridge, random_forest, extra_trees, hist_gradient_boosting, xgboost]
+  anchors_from_phase1: [ridge, xgboost]
+  common_feature_table_required: true
+  sequence_models:
+    status: exploratory_only
+    reason: different_input_representation_would_confound_confirmatory_model_comparison
+  implementation: configs/phase2_implementation_freeze_v0.1.yaml
+
+evaluation:
+  target_scale: raw_yield
+  primary_loss: oof_mse
+  descriptive_metrics: [rmse, mae, r2]
+  save_row_level_oof_predictions: true
+  compare_on_common_rows_within_each_crop_state_panel: true
+  seeds: [11, 22, 33, 44, 55]
+  schemes:
+    S0: year_stratified_random_crossfit
+    S1: leave_one_year_out
+    S1b: rolling_origin_with_minimum_10_prior_years
+    S2: S1_with_outer_train_only_county_linear_detrending
+    S3: joint_held_out_year_x_held_out_state_specific_agricultural_district
+  S3_spatial_blocks:
+    Iowa: USDA_NASS_crop_reporting_district
+    Illinois: USDA_NASS_agricultural_statistics_district
+    mapping_source_must_be_versioned: true
+  state_transfer_sensitivity:
+    scheme: joint_held_out_year_x_held_out_state
+    role: sensitivity_not_sequential_attribution_input
+  matched_contrasts:
+    S0_vs_S1: match_training_row_count_and_test_rows
+    S1_vs_S2: identical_outer_folds_and_rows
+    S2_vs_S3: common_test_rows_plus_training_row_count_matched_companion_run
+  sequential_attribution:
+    split_contrast: MSE_S1_minus_MSE_S0_matched
+    trend_contrast: MSE_S2_minus_MSE_S1
+    spatial_contrast: MSE_S3_minus_MSE_S2_matched
+    allow_negative: true
+    causal_or_unique_component_claim: prohibited
+  weather_skill: one_minus_MSE_model_S3_over_MSE_fold_matched_climatology_S3
+  baselines:
+    - fold_matched_climatology
+    - fold_matched_trend_extrapolation
+    - fold_matched_spatial_nearest_neighbor
+  uncertainty:
+    bootstrap_unit: county
+    replicates: 2000
+    interval: percentile_95
+    paired_across_compared_predictions: true
+  year_strata:
+    definition_fit_scope: outer_train_only
+    disaster_year: training_yield_anomaly_below_training_10th_percentile
+    bumper_year: training_yield_anomaly_above_training_90th_percentile
+    ordinary_year: otherwise
+    reporting: descriptive_with_sample_counts_and_intervals
+
+missingness:
+  do_not_assume_mcar: true
+  observed_target_primary_analysis: true
+  required_sensitivities:
+    - complete_counties_within_crop_state
+    - balanced_prefix_where_supported
+    - minimum_county_observation_thresholds_[15,20]
+  conflict_label: missingness_sensitive
+
+formal_run_gate:
+  must_pass: scripts/preflight_phase2.py
+  required_artifacts:
+    - versioned_2024_county_geometry
+    - state_specific_agricultural_district_mapping
+    - four_usda_raw_yield_envelopes_and_live_audits
+    - area_weight_manifest_with_checksums
+    - complete_area_weighted_weather_feature_table
+    - frozen_protocol_and_implementation_configs
+    - passing_unit_and_smoke_tests
+  full_experiment_must_not_start_during_preparation_stage: true
+
+claim_limits:
+  - no_zero_risk_claim
+  - no_unique_independent_or_causal_component_claim
+  - no_mcar_claim
+  - no_automatic_generalization_beyond_the_frozen_states_crops_weather_product_and_models
+  - no_calling_representative_or_five_point_weather_county_average

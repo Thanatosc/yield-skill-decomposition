@@ -1,0 +1,921 @@
+{
+  "format": "phase2-county-year-weather-features-v1",
+  "row_count": 5025,
+  "county_count": 201,
+  "year_min": 2000,
+  "year_max": 2024,
+  "feature_columns": [
+    "early_prcp_sum",
+    "early_srad_mean",
+    "early_tmax_mean",
+    "early_tmin_mean",
+    "early_vp_mean",
+    "early_gdd_base10_cap30_sum",
+    "early_extreme_heat_days_tmax_ge_35_sum",
+    "vegetative_prcp_sum",
+    "vegetative_srad_mean",
+    "vegetative_tmax_mean",
+    "vegetative_tmin_mean",
+    "vegetative_vp_mean",
+    "vegetative_gdd_base10_cap30_sum",
+    "vegetative_extreme_heat_days_tmax_ge_35_sum",
+    "reproductive_prcp_sum",
+    "reproductive_srad_mean",
+    "reproductive_tmax_mean",
+    "reproductive_tmin_mean",
+    "reproductive_vp_mean",
+    "reproductive_gdd_base10_cap30_sum",
+    "reproductive_extreme_heat_days_tmax_ge_35_sum",
+    "late_prcp_sum",
+    "late_srad_mean",
+    "late_tmax_mean",
+    "late_tmin_mean",
+    "late_vp_mean",
+    "late_gdd_base10_cap30_sum",
+    "late_extreme_heat_days_tmax_ge_35_sum"
+  ],
+  "output": "data\\processed\\phase2\\county_year_weather_features.csv",
+  "output_sha256": "FDAEE860BC6732F871DD1CE8782C647319208C476D6C10C44A408572FC4D1442",
+  "source_artifacts": [
+    {
+      "variable": "prcp",
+      "year": 2000,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2000.npz",
+      "sha256": "7A430CBB7A4A1556077533CF3CFCDAD6BD3E92F471276EEEE6FC5C91019D5614",
+      "sidecar_sha256": "FFF931E43E636D8F0AE4CC7678E72067333117A70C1B2FEB2B57E981AFFBCA83"
+    },
+    {
+      "variable": "srad",
+      "year": 2000,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2000.npz",
+      "sha256": "82821DEACC9395F24E27C2CC8124E9170618E52DEB6CF507E24F883D133FF0A9",
+      "sidecar_sha256": "33F14C2B1FE5F318B788ED2075D8D92F906C4C46647ACF1F1A59EFED15660C9D"
+    },
+    {
+      "variable": "tmax",
+      "year": 2000,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2000.npz",
+      "sha256": "2F82A8488E0C4840765D473D3148E9E7EFDE9EE7817D3703BF3B38988CFF0DE6",
+      "sidecar_sha256": "3903B4DFA3DF19E9C05566D2D5DABDD9C6999A5EDFFF8F5E025FCBEF44552FF8"
+    },
+    {
+      "variable": "tmin",
+      "year": 2000,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2000.npz",
+      "sha256": "991F8741380297EC53A827E58AD4F9C9C714FD955A0FA7DB1AA8CD9C818B5991",
+      "sidecar_sha256": "0A0D680A4B849A41493068F6D708C7CD16BD674BA996DAF8113D3E8AC61614CA"
+    },
+    {
+      "variable": "vp",
+      "year": 2000,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2000.npz",
+      "sha256": "73BEE98F8CF3DC2ED182B85F9B878B21C598B6A86903DBAF77E64A043246150F",
+      "sidecar_sha256": "02E04298F3EEBDCF1CAD1765034BEBFE564714D1E394DC94FC2B55728DE78761"
+    },
+    {
+      "variable": "prcp",
+      "year": 2001,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2001.npz",
+      "sha256": "EC00A9EA3B8036E66E6DF6C08E3DE48710E97DCFB46CFDB053608895A4D7A717",
+      "sidecar_sha256": "337DD246AD7404EE6916F572B05EFE4DB812E6EC38E82D8E4339BC983FF529F2"
+    },
+    {
+      "variable": "srad",
+      "year": 2001,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2001.npz",
+      "sha256": "B1F0B18AD6D161266738026033F4DCC27867E28AF27516C066B8C3E62B9F2B53",
+      "sidecar_sha256": "7734A49CE45664F7AC53323C0B3EC7350A94FE0BE9EE986F0D05A47A2EE472A9"
+    },
+    {
+      "variable": "tmax",
+      "year": 2001,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2001.npz",
+      "sha256": "3043C783DEE32E4389123BB5C3E2F507E88F49381A3CE5AD504B2375AEFF2DD7",
+      "sidecar_sha256": "43D7601B5928E9DCFFB5197D32C469318E65BAE4232D43FDB2BA193885B3EF32"
+    },
+    {
+      "variable": "tmin",
+      "year": 2001,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2001.npz",
+      "sha256": "98FE6D2AC56A3EE77CBA8CA0E361131DA18AD68D1A3CB5F98FA29BD35FE21192",
+      "sidecar_sha256": "93C0E94590CCF10838DB893A4DB606BD98502B8123BF59A55DB5C88845C9A0BB"
+    },
+    {
+      "variable": "vp",
+      "year": 2001,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2001.npz",
+      "sha256": "E9C2199F1C2C2D9D4F1847B19DF41FFAB3C402DA3E64AB83331FCE0510E97F88",
+      "sidecar_sha256": "62054BD13B4A70448895EE4D341D9D4B77DB05DFD0EEE9DFD90C0494C29ED29B"
+    },
+    {
+      "variable": "prcp",
+      "year": 2002,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2002.npz",
+      "sha256": "A3B4AF1BA50BB2FF29D14B23A7F6A450806F9B89D9CF216AD1CA49FD9C379FA7",
+      "sidecar_sha256": "D63A87F3F1D8967F99EC6EFE51B62385785564A0214E73C80A77A35F4645C2A8"
+    },
+    {
+      "variable": "srad",
+      "year": 2002,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2002.npz",
+      "sha256": "DED7E2CE1DAD5AE2A25173AC8ED064E37CE985AA8A9AB0CAEA28629988FE24AF",
+      "sidecar_sha256": "965817EA482D8AE2E41F711B7E9157A556F87FF8A7DA0B3D261BE3C47F98B909"
+    },
+    {
+      "variable": "tmax",
+      "year": 2002,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2002.npz",
+      "sha256": "B20E5D29BE8CCA53F69008209E313B76FADD870E6FF74308C232CBD8A68B2BF1",
+      "sidecar_sha256": "FEFAB57EB107008617D9BD6C3406D92DFB172BC0A608E3632FA304A4EF7E94C3"
+    },
+    {
+      "variable": "tmin",
+      "year": 2002,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2002.npz",
+      "sha256": "6F72E1794257D5C1443F2184535736C0A6BFA1C616AF8FF9EA4B9F8D1115437E",
+      "sidecar_sha256": "57CB5D6BE6D02688E7432FCD8E4FB5D7BE10FEA9F9C9687A970B738678CC6399"
+    },
+    {
+      "variable": "vp",
+      "year": 2002,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2002.npz",
+      "sha256": "EB14156618282BF7421955443873E2EBD90CC8875699B743AD50CD0FEA4303A8",
+      "sidecar_sha256": "24B3F95745BBDB71DA0F9C008E9A763F3BD98C2B4C8701055B09C9E67E5D92D8"
+    },
+    {
+      "variable": "prcp",
+      "year": 2003,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2003.npz",
+      "sha256": "9CEBC7A3552971EBD339A0B2BBB4BD980D0FBDA21E8E01B0836CD7431A797670",
+      "sidecar_sha256": "3722DD6908817F7C0A4ADE53968400808FAEA679FF97DF5F24E5B088F4AE95BC"
+    },
+    {
+      "variable": "srad",
+      "year": 2003,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2003.npz",
+      "sha256": "293D47C47D779269C957A8A8E53214EE0F1004B5F382931D63F2D650C15AF078",
+      "sidecar_sha256": "13314578025E288504AF67D8CC55F861A60CBC34DF115440BA5D71F8A007BB06"
+    },
+    {
+      "variable": "tmax",
+      "year": 2003,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2003.npz",
+      "sha256": "5E64212599E9379D100F242B9A5FAC77F30C99AC1142D5D44EE5125F7DD0A9DF",
+      "sidecar_sha256": "D6B055626E5AC2FB45CD44A397B521A238AC7929AF7A1CF40ADDEE723C1C3EE2"
+    },
+    {
+      "variable": "tmin",
+      "year": 2003,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2003.npz",
+      "sha256": "7DD4CC2474F3BB53D4453613C03F78D818E12992AA90E3599981F8E3823ABDEB",
+      "sidecar_sha256": "AB8C448692EFEB6722C7366ACBE8D4781928993D1D8B48B5109A3ACF40D01EEE"
+    },
+    {
+      "variable": "vp",
+      "year": 2003,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2003.npz",
+      "sha256": "A812D9B8517F89016DB98A45520F05AEF230AC7622B99E022AED515B750F1849",
+      "sidecar_sha256": "97A9795857AF2C20B37D988F067ED4A8975E4CCC978349EA5CB4FAEE08DD1049"
+    },
+    {
+      "variable": "prcp",
+      "year": 2004,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2004.npz",
+      "sha256": "FD8996C64503CF4F9D854047847F68D7640006CFF239180A929D3724F41F2BC3",
+      "sidecar_sha256": "B4FCC1638013404DBF999D99CC72292DF762D7B5D5FC1AD072335574338C0A06"
+    },
+    {
+      "variable": "srad",
+      "year": 2004,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2004.npz",
+      "sha256": "837A3E647E3FB3142484F5D1EEC954FA9584E829AA3F9CBCDFAB91573D1D7BF1",
+      "sidecar_sha256": "06AB2DE91B1806358C0F12BF719879BD3BA4D5FE7B21B2725832E043E0115437"
+    },
+    {
+      "variable": "tmax",
+      "year": 2004,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2004.npz",
+      "sha256": "86C12C9EAA62E96FB411C00208AC7B17C4DC2379F7E8882547915BB2EE30E67A",
+      "sidecar_sha256": "2252C726D29269C59EC7F7D1CF264C5A1CE9E1997A48D8B2F5B4C6D35FF34597"
+    },
+    {
+      "variable": "tmin",
+      "year": 2004,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2004.npz",
+      "sha256": "2ECC95D7D60A19D21FE0C517EFC604D4119A8B48E3040DA2B33D8195CB4B5A9A",
+      "sidecar_sha256": "E3234E480EA63ED25D43F27EC55BD2E00A92D430363EB7420442CACC51040003"
+    },
+    {
+      "variable": "vp",
+      "year": 2004,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2004.npz",
+      "sha256": "EACD672717A1E0EF13E7D3946AA86EE1CCF9AD52E5530826E29245244644B7DB",
+      "sidecar_sha256": "835F975DFCE76BF4C79D233C491E07C5FEC6DAC04388F103252F8106ED533083"
+    },
+    {
+      "variable": "prcp",
+      "year": 2005,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2005.npz",
+      "sha256": "13CBF81F62EAA3544C6BE2D9EE59B18405405308707087A556026035958F44BE",
+      "sidecar_sha256": "7D46BECA7820A6C444D043DDD5FBF182611CEDE0803A07BC9761DB2DC72CB061"
+    },
+    {
+      "variable": "srad",
+      "year": 2005,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2005.npz",
+      "sha256": "CD61F3B37F7057DC43F0F37FCF8C1B107ECFDE8537FF81C149DD6D45CCD82D2E",
+      "sidecar_sha256": "523A6944EEB51399998DDACED8F5379CE420CF31D9934F35F6EE1DA10942BBD1"
+    },
+    {
+      "variable": "tmax",
+      "year": 2005,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2005.npz",
+      "sha256": "D718E5A43D5E33029C103A7858A77AEB06EE44603308B80A2A1F8928F606D9DA",
+      "sidecar_sha256": "9AEB75E18419BFCDA90551AF7B2509295084C4E6555C40B1425F78BA9AE651EB"
+    },
+    {
+      "variable": "tmin",
+      "year": 2005,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2005.npz",
+      "sha256": "51E58AD4ECFB1D8AADD3DC01BF9844CD696BA3B7A8E5A05B1465DEF38380A728",
+      "sidecar_sha256": "E7093B2252D23F14BD527A4924E5B38E5A1A1E71E6AC97FF5D5F29597145B0A2"
+    },
+    {
+      "variable": "vp",
+      "year": 2005,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2005.npz",
+      "sha256": "328BBAE08CE8468073D867F7DB0141D5B9327530EFD882FE2C5C5EB756FBB7CF",
+      "sidecar_sha256": "E11C57903AFE307EFB1F2D38A02C061BBED44BC100F616F351DF315E7570B89E"
+    },
+    {
+      "variable": "prcp",
+      "year": 2006,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2006.npz",
+      "sha256": "200E2ED1F23446D82388DE2374311C5BEA421923EA1342B9DA39F13F7B81657D",
+      "sidecar_sha256": "915AE0B1596D53812A1D8619B2C967B086C3F86C273027E89E9FB74531E295D9"
+    },
+    {
+      "variable": "srad",
+      "year": 2006,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2006.npz",
+      "sha256": "8AA8F88EA2D6F2B173F690A68BB84AA1CD0413EE64BDA0A264F51FB74F49BF05",
+      "sidecar_sha256": "480B1E1EEF89A34025AE5E1DDC944A9F73A719EB87F80E0C5135D84C4F128551"
+    },
+    {
+      "variable": "tmax",
+      "year": 2006,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2006.npz",
+      "sha256": "16B0C674E33D917095EBF9D58BA87F6F586EA09AD6A8F2D63211DFCC9E67094C",
+      "sidecar_sha256": "EC9DAE40C0290FC928286531C98815D7EDCCDDD13C3EBBC5ABD86AF2800C1A72"
+    },
+    {
+      "variable": "tmin",
+      "year": 2006,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2006.npz",
+      "sha256": "18E5AF057E6450BEB27CFBF954AFADEA20D1710BA97DD1B850F786BF4F194D97",
+      "sidecar_sha256": "A5873A922BCE7558C1B34FF103DC81CB6958DA09FEE5EC2DA3C69ECDDA4DEF34"
+    },
+    {
+      "variable": "vp",
+      "year": 2006,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2006.npz",
+      "sha256": "45FA9C4A0D9E63B55279AD700414DCA7172CFBF9540A9CC41B9AAD273DFE5A8F",
+      "sidecar_sha256": "384038D56BB35808DBB115EACAABD3EE1266D03D5889A7DAAF04FA2A0AF62157"
+    },
+    {
+      "variable": "prcp",
+      "year": 2007,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2007.npz",
+      "sha256": "754F85E913E1BC3706BF40162DE299AFD184F9CBA9B9BD9EE213DE8A2E9D23F3",
+      "sidecar_sha256": "03BE8F3AA41716BAF8FB81301B72D43B6702C5D3B8656DC36D64A1D4AAE4B77A"
+    },
+    {
+      "variable": "srad",
+      "year": 2007,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2007.npz",
+      "sha256": "74674AD2921B000EF4F9F05B21B751316B0D5C6705566978660F9CE12D54300D",
+      "sidecar_sha256": "8FAA25DDB1DFEBA1CAA1C9216949F061FA4DE55EF696538D179339C69822890A"
+    },
+    {
+      "variable": "tmax",
+      "year": 2007,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2007.npz",
+      "sha256": "4367AE6F7803DAF7FCFD3E66073518F28FF4123E0DCBEAABAB0CE1EF1CF3F9BF",
+      "sidecar_sha256": "A3CEC935C6A112B02A131536EC1D6D234F07B408615238B9481D531D0FD50575"
+    },
+    {
+      "variable": "tmin",
+      "year": 2007,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2007.npz",
+      "sha256": "25F29068E6D7027E27A95E18D9ADB1019CC56A941BFEBB3C6B272118929AEFAC",
+      "sidecar_sha256": "C87841B454FC81A2A560BE0BF190281CFA8A40895000FEF445FCA6D04BD82F27"
+    },
+    {
+      "variable": "vp",
+      "year": 2007,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2007.npz",
+      "sha256": "689944ECF88F7743C011A92A9FB2FEF0DA1B2B67612D919BE3883ED0A320ECBE",
+      "sidecar_sha256": "4E843088D43ED12FEF8438A132D9708F103DDCDF045C86A866DF57B8CAFBE877"
+    },
+    {
+      "variable": "prcp",
+      "year": 2008,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2008.npz",
+      "sha256": "C18F3332A96C1C32EE1FBCACE99D13BEA867C8EB68993A68592D926F7D7833B5",
+      "sidecar_sha256": "E5E8EE1A10BCB9B0AB366642A4DA8DC31F9A52F68642565C3EC89072AEF8EFA8"
+    },
+    {
+      "variable": "srad",
+      "year": 2008,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2008.npz",
+      "sha256": "58A4D5189EF98F26DEE0E679CD0893B6A3C6A6B830568209A5CB9756757AE407",
+      "sidecar_sha256": "D27F18D2FFC16EC1FEC80288C307B18468798BDC4CF520E7AE48EDC6B1CD3CFE"
+    },
+    {
+      "variable": "tmax",
+      "year": 2008,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2008.npz",
+      "sha256": "7C5A49FB3F51E652458A05922F520D1F312E26DBAA4070F3C62F4A1AAD742C82",
+      "sidecar_sha256": "AC498D289AD284D19EB3802189E4C5C0FE251CC4180B6EDA28C55D3E30593B34"
+    },
+    {
+      "variable": "tmin",
+      "year": 2008,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2008.npz",
+      "sha256": "7DD5D4158FC55B3D9D14DEA730DB95C4ACFF3AB8397B477BFC102B0E683174C5",
+      "sidecar_sha256": "45FEC81935FE48052F4A1590559721F11F8E5CD6FB7E59EABA6045BBCEA963F2"
+    },
+    {
+      "variable": "vp",
+      "year": 2008,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2008.npz",
+      "sha256": "85E73B336BD2AE833981FCBD307DBE4737B7E8ABEC0C853300A1DB1510A34C57",
+      "sidecar_sha256": "6DEDA9AD9F9EF4ABEDB36B5C7E836E9C627F57E2931C3D521937F6C7FD95DD4C"
+    },
+    {
+      "variable": "prcp",
+      "year": 2009,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2009.npz",
+      "sha256": "EA2F6AEACB93A26D70C7056306FE82D366730951B9031EC26C4F19FBADA5B89A",
+      "sidecar_sha256": "CC7F284EA94C7C2254300E07190901903330B57D97AD96DE682D4AA92056A825"
+    },
+    {
+      "variable": "srad",
+      "year": 2009,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2009.npz",
+      "sha256": "D78FE58D7CB7EADB71A945445FDC479C8B924A2DDB90B3193A5CFDFB406BE826",
+      "sidecar_sha256": "515EEB009D643A193408CB7A4F0801122C329F2C728798E675FFBD9498B81AD7"
+    },
+    {
+      "variable": "tmax",
+      "year": 2009,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2009.npz",
+      "sha256": "DE43DFFD2BA84DA715891CED14D5E163A30883BAD9BF3DE75E689BF589DE8F49",
+      "sidecar_sha256": "1FCBE0E0B15443A44E50DEC8B4F449D1CA95DDC105A3D6F8DBBC5AE6752AF0A8"
+    },
+    {
+      "variable": "tmin",
+      "year": 2009,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2009.npz",
+      "sha256": "623DF17525139E3E012BCC152B9C30E1DD446B24363AC407AC52729E1523136D",
+      "sidecar_sha256": "25B140A80E2E3AFD8214156D6BA397A60809628FF6DC5103E9D2E2810C85AEAF"
+    },
+    {
+      "variable": "vp",
+      "year": 2009,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2009.npz",
+      "sha256": "D2864C2E7AA07B7569AB8C10CD2748FE30BAAB0CCE1714D4FC67CC079EF246DA",
+      "sidecar_sha256": "B4848309D9A99483A14701AAE3CEF4F18ADF1CB59FCFF21FF75A027BB613A0F7"
+    },
+    {
+      "variable": "prcp",
+      "year": 2010,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2010.npz",
+      "sha256": "0D646C19D6AA412F7C27FA5C9613ABF7FE297610B4F8A92DEEF45CBC38C54521",
+      "sidecar_sha256": "8BE6540FA5BA6D3BB93F4AC9152C21B5F5AB466971CA10C505A9BB783966B7F3"
+    },
+    {
+      "variable": "srad",
+      "year": 2010,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2010.npz",
+      "sha256": "47C550B4AD3B9107CDA17778F720435614CFCA16A104D3EFCD35528367853C79",
+      "sidecar_sha256": "51A48843A3A4023A48326BA13DC5A52224E8EC77388D025DE33FF8B5EFDBE81C"
+    },
+    {
+      "variable": "tmax",
+      "year": 2010,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2010.npz",
+      "sha256": "2F81ED0E875908F60D985083FF25D499A9B6F2E9A66E3B85912D42CFF28A98AE",
+      "sidecar_sha256": "01A553F01ACF6D8EC94EE9F6E933FD206DAEDB720C3AA98CEDF545620F8CD14C"
+    },
+    {
+      "variable": "tmin",
+      "year": 2010,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2010.npz",
+      "sha256": "781DC45A7A400479AEF2C5191068E012FAB97AFF8449E8B41727B515D7C34CC8",
+      "sidecar_sha256": "F25488B44688077130A6E40B5252963A8B2F430AB75EE3983F988CE89C60E2C6"
+    },
+    {
+      "variable": "vp",
+      "year": 2010,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2010.npz",
+      "sha256": "FE94BBF097324DB83B559E521288934FB04FC509D297BF92E2675F49AD02EEBA",
+      "sidecar_sha256": "0921CD0970B28B0C10FB3B1318363FB348936CAB1F0D0A7B2AD4368A84D7E26B"
+    },
+    {
+      "variable": "prcp",
+      "year": 2011,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2011.npz",
+      "sha256": "2DFBFC7D7690FB6BA459EC1E4C9CE86E93EDF71FE625E84F06C5C5E7950C5735",
+      "sidecar_sha256": "8607FA49CB0890FE779F4F813C05CF7AA9E860415946241ECEB239B0E07CECE6"
+    },
+    {
+      "variable": "srad",
+      "year": 2011,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2011.npz",
+      "sha256": "FAE50C26984806BFC6DBD7F34FC8D7B11289BD7061E038D4CC22C348EE4736E4",
+      "sidecar_sha256": "3ED7E9C55ADEF36CEC79801A2E1A238521E679BD8FAB0E18D51C8513094C279E"
+    },
+    {
+      "variable": "tmax",
+      "year": 2011,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2011.npz",
+      "sha256": "3EED8DD61C4F69A091F72227A7D5F40141ABB7605C25336B29EC6C2F9AABD92A",
+      "sidecar_sha256": "BCE240EE75B96B193B8EFB4AD6FC50A1F1299BA65DD75789294830CF33BE1A43"
+    },
+    {
+      "variable": "tmin",
+      "year": 2011,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2011.npz",
+      "sha256": "9DBA06A857D4AEE5157456A7C0A63C1EC4CCC94AA74398557184DB151E1CB3FD",
+      "sidecar_sha256": "49D44BAF4F625EA54522CD2E139A35D709E71A6384D6020C42E3F95DAAF0B91C"
+    },
+    {
+      "variable": "vp",
+      "year": 2011,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2011.npz",
+      "sha256": "ED0A0DB5261793979D7E8FA66E366A8A2F1BC3C946A52603E4ACEA1B609F16DA",
+      "sidecar_sha256": "06B5AA2E4DAC7AE57B048EECBE010516CB2C33C16C7D5D42E7E530D2468B030E"
+    },
+    {
+      "variable": "prcp",
+      "year": 2012,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2012.npz",
+      "sha256": "50244B86D92FAE586EA8C27A1DF4AF034218F367BC9F9C020380417EBE553A0C",
+      "sidecar_sha256": "A276807972C50FF8B1377622391F17C9BFEEF29FF7DB02A9A140B33C5285456B"
+    },
+    {
+      "variable": "srad",
+      "year": 2012,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2012.npz",
+      "sha256": "FF1BC2B96C69FB3000A4958236CF2AFFB3F3C3E4FDF823DE7F569F990D4D2F2E",
+      "sidecar_sha256": "AD70F9C6EE170E5FCCBA3821F12A28439C4D02649BDB481E28BCE77233A02E67"
+    },
+    {
+      "variable": "tmax",
+      "year": 2012,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2012.npz",
+      "sha256": "A5D50399556A8B7DA4F0D0160D5DDD0FC1C01AB28C1FEEBC8B86E9279AF8B3D0",
+      "sidecar_sha256": "53116CBE5117220200174FD44FA6FC83D710329C049F8D09A81B249B6C35128A"
+    },
+    {
+      "variable": "tmin",
+      "year": 2012,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2012.npz",
+      "sha256": "832FF7D4E93099CE70EF41BB808B58E17F1F7B11938B886CBA54D7A89D4FFB8A",
+      "sidecar_sha256": "58D5DFC4D82B7FA6EA22573E043F86E03C71A2B2C9392BE9AADC43A167E67682"
+    },
+    {
+      "variable": "vp",
+      "year": 2012,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2012.npz",
+      "sha256": "2BAC95A4A2775F5E75CB4C22AEFB4084214528491911171AAC22FF2AD8CCEA9A",
+      "sidecar_sha256": "0EC9A68F52A4716A34FE46E09A89D7AAD95294A16B37CFDDA6954AE069307509"
+    },
+    {
+      "variable": "prcp",
+      "year": 2013,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2013.npz",
+      "sha256": "AB84F4BEB059BF6FCB4B6D67D4DEFEA8A7E948E0329C9427DE404E85E262F854",
+      "sidecar_sha256": "213DDBD7DA45D96B9D15390402702C635D3CE9634D87B7F88A045F9DE5212A3C"
+    },
+    {
+      "variable": "srad",
+      "year": 2013,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2013.npz",
+      "sha256": "7DC892815A305D2378BF87CDB57DA2598820B69B7446AEF0074E2453FDABF473",
+      "sidecar_sha256": "127ECB9A944CA5B5EE107A4261E106A6E75B5990BE4FF17B30AE1C509E6A1426"
+    },
+    {
+      "variable": "tmax",
+      "year": 2013,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2013.npz",
+      "sha256": "0504BCDF9A840770C0121C09F4863C248B2BB4A369B16F47AF52C07794CADA3E",
+      "sidecar_sha256": "7106B337F680DF3D8210666004EEA95CF2BB216D79ACC30450606B3F27CE981E"
+    },
+    {
+      "variable": "tmin",
+      "year": 2013,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2013.npz",
+      "sha256": "CE43AC39CE6275A22092B77A6984225C658906B21786A47EFE1A53D543C4612C",
+      "sidecar_sha256": "CF5AE42CCB732E152505601342905B61D890FDB10BF513C33A5EFA20329B56C0"
+    },
+    {
+      "variable": "vp",
+      "year": 2013,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2013.npz",
+      "sha256": "4DAB95D7A139FE4A6DA6FA371F868776ADFBD2EB647F9AEEECE51570A0BDB72A",
+      "sidecar_sha256": "DAC09F093C8005CCD3C97CA0B02B07679EB4BB275833EE199EBBE4849DE77537"
+    },
+    {
+      "variable": "prcp",
+      "year": 2014,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2014.npz",
+      "sha256": "E978A87260704CB4746D38AA5C4BB2A0A01C9CDC632A3B6A933CCB4FEA30E798",
+      "sidecar_sha256": "3392182F17CC4F0370A0E6BE2D9C5252F00D8835FF507B86CA4DB5ECC5F1DDDA"
+    },
+    {
+      "variable": "srad",
+      "year": 2014,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2014.npz",
+      "sha256": "AB50CA3FC738778813AE258FB253E4E27AFEFA6495A78F7A8F47687FBFDF175E",
+      "sidecar_sha256": "81DB446413557D62B483F3619B6865BF30571270E358CD9D86A9DC4DDAB20347"
+    },
+    {
+      "variable": "tmax",
+      "year": 2014,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2014.npz",
+      "sha256": "A69E16210BE0C0AE1D3CEAD35CE56553480D2822D4C5619F921DDDB816F20BAD",
+      "sidecar_sha256": "56F5835460A28C60B0AC73AF740B90EFCF4EA5C1F8EB8B989ECD846B9CEFD9A3"
+    },
+    {
+      "variable": "tmin",
+      "year": 2014,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2014.npz",
+      "sha256": "9B3897D0CB13F5BA148B4374FA8F03431D09526A82B11B7EF5B1885D3B008FDA",
+      "sidecar_sha256": "E2871089CCCB01A276663A9F2154186D1F56FD0EFBA6B452C57684BF827CA3D3"
+    },
+    {
+      "variable": "vp",
+      "year": 2014,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2014.npz",
+      "sha256": "865B9E778254D9DC13BEA1280F2775EEDC3C8F31A184C7CCC48A0A8E871FE380",
+      "sidecar_sha256": "90F087DD268C4C455CAC68762D61F4E7A012724C9317317A9F593D85B8132486"
+    },
+    {
+      "variable": "prcp",
+      "year": 2015,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2015.npz",
+      "sha256": "E6B6F025E4C5E3B66677934069DABA8E2D3687740240A0506593E71364EF9A2A",
+      "sidecar_sha256": "9EA7814DF5C7B6731D9C418C35BCD2D95E3ADEECC5D70721475A53BCF4B72618"
+    },
+    {
+      "variable": "srad",
+      "year": 2015,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2015.npz",
+      "sha256": "E544488F9DB025A8E3FF0022B8F019D9532BBD3BB90482DB3BBF7F4067EE2DA9",
+      "sidecar_sha256": "A4DBAF488D2DDEAE0F237C7125553D5A3A83774B86D6F2DFFA588DC967C2E831"
+    },
+    {
+      "variable": "tmax",
+      "year": 2015,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2015.npz",
+      "sha256": "DCC00869B7710224EED45111A464F660E72CF5EA1D8E631D0C146E675D16FC4F",
+      "sidecar_sha256": "37EA6D16EE817C00A1C573AA5521C5852805BF98804DF56C68369F50F2F1F192"
+    },
+    {
+      "variable": "tmin",
+      "year": 2015,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2015.npz",
+      "sha256": "668FBCA0FBCFBD28CFD025A66E0F3EB43EE7BCB80CF106EFBDA00C8873C58C71",
+      "sidecar_sha256": "F56899150D54928C124B8A78930BC4FCC4EEC6AF8FD4C4BFE9D3F6AB7612B476"
+    },
+    {
+      "variable": "vp",
+      "year": 2015,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2015.npz",
+      "sha256": "6EEC21D7187DB0CA0803A8C7F4A77AF10B6BFC3592A3E80F4934804CD0185817",
+      "sidecar_sha256": "EA9EC81F247DED99078ED0E7346970276D905731D35D24009F4BB57ECA8DA8E4"
+    },
+    {
+      "variable": "prcp",
+      "year": 2016,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2016.npz",
+      "sha256": "B57E304E86C8ADBD55D5E00EC8C1957FF6019D694B72DE2F518BF1246844FA3F",
+      "sidecar_sha256": "80A680E1A4F09F9ACD7AFCA1DE85C3A67B8174225EDE0336DA52927C2754AFD1"
+    },
+    {
+      "variable": "srad",
+      "year": 2016,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2016.npz",
+      "sha256": "67C1B97DC3BCC311D63790E40127BAA8BE71223F117809B798694C9B4AB0C6CC",
+      "sidecar_sha256": "35B7FEA2C69D3AF0644EDACB6F4831F6CF09B28DD30D1D1F587BB1448FB9841B"
+    },
+    {
+      "variable": "tmax",
+      "year": 2016,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2016.npz",
+      "sha256": "40E178F52549B165D6DBBF4644F71FA12A9424A7A4C81821520040319011C430",
+      "sidecar_sha256": "8B652E58D06FAB4427031AC3C7B892A5477F644C26ECE0C9F9724041A10F4F04"
+    },
+    {
+      "variable": "tmin",
+      "year": 2016,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2016.npz",
+      "sha256": "CFDEF327A9A7DF2218C5C84EB975C2824D70EA2EA1A9E4ECBA48A0AEB02C1986",
+      "sidecar_sha256": "45649BC79A25CE93A300231B9A422F1DD336DDA5979933C991350C4BA59ACF9F"
+    },
+    {
+      "variable": "vp",
+      "year": 2016,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2016.npz",
+      "sha256": "6A8FAE3CFDD3290EB71EDFE3D376F10773C492DDCB6D47F23CC9C867AFD8042E",
+      "sidecar_sha256": "712507F9542B343602B47EB856A304B315771EB651983F41D5FB0930EA6AD9F9"
+    },
+    {
+      "variable": "prcp",
+      "year": 2017,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2017.npz",
+      "sha256": "B62DDBE36DB65388EA78B96E3ED7B2D3FB8549AFAE81F748915D7542E6356AB2",
+      "sidecar_sha256": "0CFC1E3C6A92A494D7C2522B4998A73EAB81EB10C55662D0822D6FD3DBA06711"
+    },
+    {
+      "variable": "srad",
+      "year": 2017,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2017.npz",
+      "sha256": "72BACBF44239DA0678EB290A98973E31E92176AE84E30D1137A77359CFD41EFA",
+      "sidecar_sha256": "23F5FFBD76A1940FA3453F6FC21C775ECCB0523DAB865E52AD2E82E847C81AEE"
+    },
+    {
+      "variable": "tmax",
+      "year": 2017,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2017.npz",
+      "sha256": "F14E7FCA8C2E2DA69F86F36494D007D8178E070CA4B787228F77B45AE4479647",
+      "sidecar_sha256": "0940CD6708A166466A3DC4593CF01A9C002F77712CA213C63724005B0FD69C24"
+    },
+    {
+      "variable": "tmin",
+      "year": 2017,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2017.npz",
+      "sha256": "005946EC3353363CC3E76B83466BB15CA53FA07764F6331DC971E5EED1188732",
+      "sidecar_sha256": "A9592FB0A3AAE8499FAB8240F05B374C46A3F54F9FEF99B65F645787C90D398D"
+    },
+    {
+      "variable": "vp",
+      "year": 2017,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2017.npz",
+      "sha256": "C90911B262578751F899683772E6937FE687447AE4A1BD6DBA4E5812CE2C780C",
+      "sidecar_sha256": "874403565D2C466DFBA9CF93CDDA83BD8D27C027621C7DCBB1056CA853890B46"
+    },
+    {
+      "variable": "prcp",
+      "year": 2018,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2018.npz",
+      "sha256": "2FB6D7ED62FA76407B0BE1397F428F432CD87BBA428B82C070FB7127AD63F2C0",
+      "sidecar_sha256": "3978547765EBCC5E008AB528A8DAE51457F6F311C82598705149387E504AD48A"
+    },
+    {
+      "variable": "srad",
+      "year": 2018,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2018.npz",
+      "sha256": "0CEF2AC012003738472D9C7790EE9B7C06BA63701D94302C6A580F4CE63C552F",
+      "sidecar_sha256": "02780AA686C0CF1B62792DA5474C658C512EB1682DF073730FC9F731FE76CF09"
+    },
+    {
+      "variable": "tmax",
+      "year": 2018,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2018.npz",
+      "sha256": "930393062A87F09BBF9B925491800E4E16236E3AC47382DDCD8D171EA43107C6",
+      "sidecar_sha256": "BF38BE9E3C37EDCDFE64CE4BA8008B2B9001C9EE7DE09772013EB9F6F1CEE6AE"
+    },
+    {
+      "variable": "tmin",
+      "year": 2018,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2018.npz",
+      "sha256": "ABD69F65A1F8642413A715A725557549467147D2EED32C22F4694E1F006FCA1E",
+      "sidecar_sha256": "42683955727F9159D87B20EAAD23F66234FD3595331D9BD23E8ACCA1F9926E42"
+    },
+    {
+      "variable": "vp",
+      "year": 2018,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2018.npz",
+      "sha256": "5A085411F4DD68B461A7D779F0192C545A4833CC535BA1B2F0E71F018F0A7B4B",
+      "sidecar_sha256": "FCF8739A1D1B34EA8B3F8A689E7A661E753E043D9D4C9851EF92A74FE2B1D971"
+    },
+    {
+      "variable": "prcp",
+      "year": 2019,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2019.npz",
+      "sha256": "7E0ACD411EBFFEF9622C4C7C4F0FF9087C9829B07EA6FC94FBD0DB3EACA3B171",
+      "sidecar_sha256": "53CF6E35A2BDD181E3C8569E436ADAE1CD2A9617165566E5AAF0871478C72A97"
+    },
+    {
+      "variable": "srad",
+      "year": 2019,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2019.npz",
+      "sha256": "CACD2EFC58CFAA1A354562F940CCAF2C8D0E4ACE0F6FE24A99987B61FB65A846",
+      "sidecar_sha256": "24589BCABABF1542802D4B855813A05D10688C35617779A76454810DDAE14BF0"
+    },
+    {
+      "variable": "tmax",
+      "year": 2019,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2019.npz",
+      "sha256": "88E0863C1921A36D7281DDF17E616EFB849CA82BD6AF6CDE6699EE17923111AD",
+      "sidecar_sha256": "33558787AD2DCBD033314C88934725784578243F099500C1ECE1592BA27F886A"
+    },
+    {
+      "variable": "tmin",
+      "year": 2019,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2019.npz",
+      "sha256": "B542DBA093DB22B7E468975F3DF3562F82CAF4E0D6740BBFC4974B628A7F5640",
+      "sidecar_sha256": "6E9C8AAD7462CF6E778A0813C33814AE516B291AA331A9839C84D83C32BF7E09"
+    },
+    {
+      "variable": "vp",
+      "year": 2019,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2019.npz",
+      "sha256": "C16F25042AA8BD42F1B453C822351412504DB542318AF646782A54FE2F426E6C",
+      "sidecar_sha256": "972AAB440A7B2D0FAAA5C72BF84363D7FB6363E0E33A5AAC3D10CBCD3221809E"
+    },
+    {
+      "variable": "prcp",
+      "year": 2020,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2020.npz",
+      "sha256": "2FCF538D951FD847FF72FFFB5FE949238450E8176A7BF01074F7C60E67C95C71",
+      "sidecar_sha256": "C99801B3134B8D842CBB27AD8D0D07BBAE4E5AA50942BC5944AD1C027B0E66F6"
+    },
+    {
+      "variable": "srad",
+      "year": 2020,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2020.npz",
+      "sha256": "3119CF96FA2D5A880972AD722FAF4902350CD205AE9B612B1F51D913BD7E5DE2",
+      "sidecar_sha256": "6E34CF979785D05322C5712F2D1D9427A7B25C78090B74FF2FD3F42B07016501"
+    },
+    {
+      "variable": "tmax",
+      "year": 2020,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2020.npz",
+      "sha256": "4673093EA03942724A0D442D7A18ECFFE6E78B2B15D82908B82CC75BF1AE37B2",
+      "sidecar_sha256": "789640F8774C794CC3AF3C583186A7DC8BB7150350CFCF925FED80593B263069"
+    },
+    {
+      "variable": "tmin",
+      "year": 2020,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2020.npz",
+      "sha256": "E82FE812A0064C01E5CCEFDC3CCAD6F14419F66A02041F25A66ACEEF4F3E7714",
+      "sidecar_sha256": "AD962084CDE750107DA74A21062EA8E4F22966AEDFCDCC9F849EEDB599A8476A"
+    },
+    {
+      "variable": "vp",
+      "year": 2020,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2020.npz",
+      "sha256": "6E65802F871F7D0BCD86464C215B606A8AEAE396FC6A0F2555DF32D63741F622",
+      "sidecar_sha256": "C8B00B73D2B818D4DC1F793DB73F4FA79F28DB0E5212EC3C0A16706C1AF39478"
+    },
+    {
+      "variable": "prcp",
+      "year": 2021,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2021.npz",
+      "sha256": "73848BF04F840E4C905EC1E3BCB61E3D71E04262E5CAB0B6CECF64ADE6F69201",
+      "sidecar_sha256": "E83DDC7A64E73E3ACB52CA91760E2A40953EA03B4257EC6D31AD84BCA8987D8E"
+    },
+    {
+      "variable": "srad",
+      "year": 2021,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2021.npz",
+      "sha256": "0E9CCBCB7E4501B0BFBBE48AF44238C82084F83F9D20374E7AA8C1D2922BA3A2",
+      "sidecar_sha256": "A06D424D361C00B32BC8B26AD92B8FBF5BA109B3DC70DB77E0C0A6D6A2810E8B"
+    },
+    {
+      "variable": "tmax",
+      "year": 2021,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2021.npz",
+      "sha256": "B2FA0530BE6650FC39DB6431703079D2922D657B96ABC8A2A48C86377DABAC45",
+      "sidecar_sha256": "DAD1CDFC50821A7C5F7B70770132F0507AA4DF3436521154F92FEE1CAD4AAEF5"
+    },
+    {
+      "variable": "tmin",
+      "year": 2021,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2021.npz",
+      "sha256": "FA9495DD3567A227CD950CF0BF55B7539FC67EF9027C4DE73DA011AE366395E8",
+      "sidecar_sha256": "64D3C53586889612FDF4625D1AFAAA838911C2DB23FD40FDE9435B4EABE635F7"
+    },
+    {
+      "variable": "vp",
+      "year": 2021,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2021.npz",
+      "sha256": "E0C1915FA0173E0EB8F533013AC8E45EB5745D61724B4A085C1D1EAE1A416D59",
+      "sidecar_sha256": "A3B71931722FCEE859814329ACE33250CB08154147CC532F2778BB80AD698B11"
+    },
+    {
+      "variable": "prcp",
+      "year": 2022,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2022.npz",
+      "sha256": "D3965287A492C37EA97C0087B41138AB0609AE21153387A0C6703A35AAC45E30",
+      "sidecar_sha256": "5E3DEAA91B32914DC7673973944CD348BBEEA10677AFF8CE7ED6CD214649E2FA"
+    },
+    {
+      "variable": "srad",
+      "year": 2022,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2022.npz",
+      "sha256": "2CCCE28D37D808A3E08122A422A4D00B3BA46B0851AFB97C56CDD9F0A88CC9EE",
+      "sidecar_sha256": "A50144748F1FE6E7596AFB9F368AFDE636474F785B8B91E2F8D346D0164C35AC"
+    },
+    {
+      "variable": "tmax",
+      "year": 2022,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2022.npz",
+      "sha256": "447926ADD796210086A7DA438C4CE423616C38AEEC1456B28F4F41785B1A5213",
+      "sidecar_sha256": "016AEC13E6FD37DE60AE6F3B3C7FA30646B848C70B990E53DB374B05AB6ED21A"
+    },
+    {
+      "variable": "tmin",
+      "year": 2022,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2022.npz",
+      "sha256": "67BEDE982FD32D145AD18FF4293F4BE6CADF5A01553FF062F41D684EBBCB65AD",
+      "sidecar_sha256": "82F0A98789B71C695EE9F0054E8585EE78B15F77261C5A4766E264ECDFEF6B78"
+    },
+    {
+      "variable": "vp",
+      "year": 2022,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2022.npz",
+      "sha256": "A41BDD7E3DC5EF7D98A5C68F3344465F4A999964617315EAF40B351940573208",
+      "sidecar_sha256": "5FADBD763C85F2E1AC608B808B1839FEEC71A2C4831F3511D225572A07FE1577"
+    },
+    {
+      "variable": "prcp",
+      "year": 2023,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2023.npz",
+      "sha256": "8A69CFFA99D8728C971DE655BEFCF18D77F699A33B5776758D176C99E74C074D",
+      "sidecar_sha256": "5A1528FC4BD1657D3E48DD7C73C0EA43F2C69C45FD30FB7113B952A52514A74D"
+    },
+    {
+      "variable": "srad",
+      "year": 2023,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2023.npz",
+      "sha256": "80AE413BD8D64A2B3BB0625FDBC0CBA302FDA64C40601B6A3F34850D893A9381",
+      "sidecar_sha256": "D2EC6C8551254BE3ED69618FFDF5259C400A997549DEBC5611109BF5DCD6AF39"
+    },
+    {
+      "variable": "tmax",
+      "year": 2023,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2023.npz",
+      "sha256": "4B82533FF09273DD9466703FBD9B56EF3446DDFE389228F9B36AEA631D047CF7",
+      "sidecar_sha256": "4910F38B4AAEE1C6689F3AFA8B078BA2AC0E41BA4E8D7F11A17E7BAAB8DBF54C"
+    },
+    {
+      "variable": "tmin",
+      "year": 2023,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2023.npz",
+      "sha256": "62441D3B73CC2CF3B8A354415AA1BDDCE2F3B63387EA8A9C7CED8F8785509B8A",
+      "sidecar_sha256": "70EE93F5B385796A99865B6EF97DE583540AB6BBC0B2895B6B06C4863C9D3763"
+    },
+    {
+      "variable": "vp",
+      "year": 2023,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2023.npz",
+      "sha256": "96319F004ADFAB7EDFBEAC3009189F92038CE6E414BD5D19DF7AEA487B868B53",
+      "sidecar_sha256": "ED92B6A4B8B59CA41849EE4DE873B94AF65D4C82164E6880799E2DB304B5EF7F"
+    },
+    {
+      "variable": "prcp",
+      "year": 2024,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\prcp_2024.npz",
+      "sha256": "0D80EA2B02F8F07B2E24BD6D768FD4461574FC2B2197ED9628D7D9972A608BC2",
+      "sidecar_sha256": "EE6F18A2EC517F091E8CD4F9059B862ADD9F9457F08271C9D23508970978ACE7"
+    },
+    {
+      "variable": "srad",
+      "year": 2024,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\srad_2024.npz",
+      "sha256": "BB9DEC680E58F32CD9308593BCCD8E2F65CE66A099308FD4818080D68C5A8044",
+      "sidecar_sha256": "F0BF31F507CC8D6F940DEC7950079924E698EF7DADC15040C0FD805D3B523749"
+    },
+    {
+      "variable": "tmax",
+      "year": 2024,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmax_2024.npz",
+      "sha256": "C48F464ED062F61B44E357D5A8B120681F204D2BFEFD460E6FF9DFFC06C51E19",
+      "sidecar_sha256": "1EA72605F41CA9B491C2414CE710F0C350FF2CFB186F17F3E37CA4141B3D7A55"
+    },
+    {
+      "variable": "tmin",
+      "year": 2024,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\tmin_2024.npz",
+      "sha256": "B2FB60F8CED5A5D03A1BC4CE457EFE2BCA61F2B54329F1C7C08E8C0AE2FDE254",
+      "sidecar_sha256": "3A67986A30C2EE85FF636FA32652CDA366BCE6B8E45AE355DC07BA8053AAF13A"
+    },
+    {
+      "variable": "vp",
+      "year": 2024,
+      "path": "results\\phase2\\tasks\\phase2_daymet_full_2000_2024_20260812\\artifacts\\daymet_daily\\vp_2024.npz",
+      "sha256": "BFE63276C659D2C2F1009C86C2CCBA6238C5A471B7C4378D255C7C4D205ECA92",
+      "sidecar_sha256": "E98DDE1FC1DC5EB36C0EAEF8895B250987ACB68138EFB9812688D314125792BA"
+    }
+  ],
+  "aggregation_order": [
+    "area_weight_daily_grid_values_to_county_daily_values",
+    "derive_daily_gdd_and_extreme_heat_from_county_daily_tmax_and_tmin",
+    "aggregate_frozen_growing_season_windows_to_county_year_features"
+  ]
+}

@@ -1,0 +1,128 @@
+project: yield-skill-decomposition
+stage: phase1_kill_test
+status: completed_go_weather_representation_gate_passed
+protocol_version: "0.2"
+
+data:
+  crop: corn
+  region: Iowa
+  years: [2000, 2024]
+  spatial_unit: county
+  yield_source: USDA_NASS_QuickStats
+  yield_live_report: results/phase0/data/usda_nass_iowa_live_report.json
+  yield_raw_file: data/raw/yield/usda_nass_iowa_corn_county_2000_2024_20260812T015318Z.json
+  yield_panel_status: pass_with_gaps
+  expected_county_years: 2475
+  observed_county_years: 2391
+  missing_county_years: 84
+  missing_yield_policy: retain_missing_rows_as_absent_observations_no_imputed_targets
+  missingness_audit: results/phase0/data/usda_nass_iowa_missingness_audit.json
+  complete_county_sensitivity_count: 48
+  balanced_prefix_sensitivity_years: [2000, 2014]
+  weather_source: Daymet_or_PRISM
+  phase0_weather_location: census_2024_county_internal_point
+  phase0_weather_location_limitation: not_area_weighted_county_weather
+  weather_aggregation_policy: configs/weather_aggregation_policy_v0.1.yaml
+  phase1_weather_scope: preliminary_representative_point_with_required_multi_point_sensitivity
+  daymet_calendar: 365_day_no_leap_day
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+models:
+  - ridge
+  - xgboost
+
+evaluation:
+  target_scale: raw_yield
+  primary_loss: oof_mse
+  descriptive_metrics: [rmse, mae, r2]
+  save_oof_predictions: true
+  compare_on_common_rows: true
+  match_training_rows_for_primary_contrasts: true
+  report_test_row_counts_by_year_and_spatial_block: true
+  missing_target_sensitivity:
+    - complete_counties_all_years
+    - balanced_prefix_all_counties
+  missingness_conflict_policy: downgrade_to_missingness_sensitive_if_direction_changes
+  weather_representation_conflict_policy: downgrade_weather_skill_to_representation_sensitive
+
+schemes:
+  S0_random_crossfit:
+    purpose: apparent_interpolation_reference
+    split: year_stratified_random_crossfit
+    folds: 5
+  S1_leave_one_year_out:
+    purpose: unseen_year_generalization
+  S1b_rolling_origin:
+    purpose: forward_deployment_sensitivity
+    minimum_training_years: 10
+    test_years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  S2_fold_local_detrend:
+    purpose: sequential_trend_handling_contrast
+    outer_split: leave_one_year_out
+    trend_model: county_linear_with_preregistered_fallback
+    minimum_county_observations: 2
+    fallback_order: [global_linear, global_training_mean]
+    reconstruct_to_raw_yield: true
+  S3_joint_year_spatial_block:
+    purpose: joint_temporal_spatial_transfer
+    spatial_unit: USDA_Iowa_crop_reporting_district
+    spatial_mapping: configs/iowa_county_crd_v2023.csv
+    outer_test_unit: held_out_year_x_held_out_district
+    exclude_held_out_year_globally: true
+    exclude_held_out_district_all_years: true
+    reconstruct_to_raw_yield: true
+
+seeds: [11, 22, 33, 44, 55]
+
+metrics:
+  primary: [mse]
+  descriptive: [rmse, mae, r2]
+  by_year: true
+  by_spatial_block: true
+  bootstrap_replicates: 2000
+
+attribution:
+  label: preregistered_sequential_attribution
+  allow_negative: true
+  split_contrast: MSE_S1_minus_MSE_S0
+  trend_contrast: MSE_S2_minus_MSE_S1
+  spatial_contrast: MSE_S3_minus_MSE_S2
+  weather_skill: 1_minus_MSE_model_S3_over_MSE_matched_climatology_S3
+
+baselines:
+  - fold_matched_climatology
+  - fold_matched_trend_extrapolation
+  - fold_matched_spatial_nearest_neighbor
+
+baseline_options:
+  climatology:
+    known_county: county_training_mean
+    unseen_spatial_block_fallback: global_training_mean
+  trend_extrapolation:
+    minimum_county_observations: 2
+    fallback_order: [global_linear, global_training_mean]
+  spatial_nearest_neighbor:
+    distance: haversine_km
+    allowed_reference_rows: outer_training_only
+
+decision:
+  primary_gap_metric: relative_mse_increase
+  threshold_relative_mse_gap: 0.05
+  required_direction_stability: 0.8
+  first_gap: S1_relative_to_S0
+  second_gap: S3_relative_to_S1_matched
+  fail_action: add_second_state_retest
+
+leakage_boundaries:
+  fit_detrending_on_outer_train_only: true
+  fit_imputation_on_outer_train_only: true
+  fit_scaling_on_outer_train_only: true
+  tune_hyperparameters_on_outer_train_only: true
+  fit_baselines_on_outer_train_only: true
+
+reproducibility:
+  save_config: true
+  save_split_indices: true
+  save_environment: true
+  record_source_checksums: true

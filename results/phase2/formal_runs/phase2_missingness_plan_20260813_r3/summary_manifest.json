@@ -1,0 +1,46 @@
+{
+  "format": "phase2-formal-summary-v1",
+  "generated_at": "2026-08-17T04:13:43.114073+00:00",
+  "fold_metric_rows": 67250,
+  "oof_prediction_rows": 997000,
+  "artifacts": {
+    "fold_metrics.csv": {
+      "path": "fold_metrics.csv",
+      "sha256": "C41704CB4CFD9A1F4B0108C27C84E327898C635880F6D166E447095B6ECF3EF8"
+    },
+    "oof_predictions.csv.gz": {
+      "path": "oof_predictions.csv.gz",
+      "sha256": "DC3CDBB62B29D2EB230EAD06232401675720D4DCB8D57E591514A0A1818D87FA"
+    },
+    "model_scheme_summaries.csv": {
+      "path": "model_scheme_summaries.csv",
+      "sha256": "2C478F2D8F9B20CCF9A68BA1F7ED9341553038A54D859AAB9C089E4F1D06D00B"
+    },
+    "sequential_contrasts_bootstrap.csv": {
+      "path": "sequential_contrasts_bootstrap.csv",
+      "sha256": "D6766B65B932813C7A770F071C297A2D0470A7C797DE0C49CE55051E5A9E9C0D"
+    },
+    "year_strata_summaries.csv": {
+      "path": "year_strata_summaries.csv",
+      "sha256": "835F55E41833BE46D59C5E352FD76ABDC30BFA99604C47AD51E5848214A8D2A1"
+    },
+    "missingness_subset_manifest.json": {
+      "path": "missingness_subset_manifest.json",
+      "sha256": "EB2C55CCBFA011C37AB466391DC3C76F7C14732EFFB6BC6CD2C854F56DF86D67"
+    },
+    "missingness_direction_comparison.csv": {
+      "path": "missingness_direction_comparison.csv",
+      "sha256": "3643EC8D6591A437D1EB2A4C75C50A0751BAF8E51AF03F80AE501C01C3444BB3"
+    }
+  },
+  "year_strata_status": "COMPLETE_FOLD_LOCAL_OUTER_TRAIN_ONLY",
+  "missingness_sensitivity_status": "SENSITIVITY_MATRIX_COMPLETE_PENDING_PRIMARY_DIRECTION_COMPARISON",
+  "reference_run_id": "phase2_formal_plan_20260813_r2",
+  "reference_summary_available": true,
+  "direction_comparison": {
+    "status": "MISSINGNESS_SENSITIVE",
+    "comparison_rows": 390,
+    "direction_conflict_count": 25,
+    "artifact": "missingness_direction_comparison.csv"
+  }
+}

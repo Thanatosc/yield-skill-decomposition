@@ -1,0 +1,35 @@
+policy_version: "0.1"
+status: frozen_before_phase1
+
+phase0_representative_point:
+  artifact: results/phase0/data/iowa_daymet_coverage_report.json
+  semantics: census_2024_county_internal_representative_point
+  allowed_use: ingestion_and_schema_validation_only
+  forbidden_labels:
+    - county_average_weather
+    - area_weighted_county_weather
+    - crop_area_weighted_weather
+
+phase1_kill_test:
+  primary_weather_representation: representative_point
+  scope_label: preliminary_pipeline_kill_test
+  publication_claim_status: insufficient_without_aggregation_sensitivity
+  required_sensitivity_before_interpreting_weather_skill:
+    method: county_multi_point_mean
+    point_rule: internal_point_plus_four_cardinal_offsets_clipped_to_county_when_polygon_available
+    minimum_points_per_county: 5
+    variables: [dayl, prcp, srad, swe, tmax, tmin, vp]
+  weather_skill_interpretation_gate:
+    direction_agreement_required: true
+    relative_mse_skill_difference_tolerance: 0.10
+    fail_action: label_weather_skill_representation_sensitive
+
+phase2_full_analysis:
+  required_primary_representation: area_weighted_or_crop_area_weighted_county_aggregation
+  minimum_documentation:
+    - polygon_source_and_version
+    - grid_or_point_sampling_rule
+    - weighting_rule
+    - missing_cell_rule
+    - aggregation_checksum
+  representative_point_role: sensitivity_only

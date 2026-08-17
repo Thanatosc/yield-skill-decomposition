@@ -1,0 +1,62 @@
+implementation_version: "0.1"
+status: frozen_before_multi_point_daymet_download
+frozen_at_local: "2026-08-12"
+parent_policy: configs/weather_aggregation_policy_v0.1.yaml
+reference_phase1_run: results/phase1/run_iowa_corn_formal_20260812
+
+county_geometry:
+  source: US Census Bureau CitySDK GeoJSON export
+  vintage: 2015
+  simplification: 1_to_20m
+  repository: uscensusbureau/citysdk
+  commit: de0f3b8da02fb38108b56fe4d7102fe936f4d15d
+  upstream_path: v2/GeoJSON/20m/2015/county.json
+  local_path: data/raw/reference/census_citysdk_2015_us_county_20m.geojson
+  expected_iowa_counties: 99
+
+point_generation:
+  center: census_2024_internal_representative_point
+  directions: [center, north, east, south, west]
+  cardinal_offset_rule: midpoint_from_center_to_first_county_boundary_intersection
+  boundary_fraction: 0.5
+  geometry_coordinates: longitude_latitude_wgs84
+  point_in_polygon_rule: boundary_inclusive_even_odd
+  minimum_points_per_county: 5
+  duplicate_coordinate_tolerance_degrees: 1.0e-8
+
+daymet:
+  product: Daymet Version 4 R1 single-pixel extraction
+  years: [2000, 2024]
+  variables: [dayl, prcp, srad, swe, tmax, tmin, vp]
+  calendar: 365_day_no_leap_day
+  output_dir: data/raw/weather/daymet_iowa_counties_multipoint_v4r1
+  reuse_center_files_from: data/raw/weather/daymet_iowa_counties_v4r1
+  immutable_raw_files: true
+  transport: system_curl_tlsv1.2_compressed
+  transport_reason: python_requests_ssl_eof_before_any_offset_point_was_persisted
+
+aggregation:
+  daily_rule: arithmetic_mean_across_five_points_before_window_feature_engineering
+  required_point_count_per_county_day: 5
+  reuse_frozen_phase1_windows_and_derived_features: true
+  static_coordinates: census_2024_internal_representative_point
+
+evaluation:
+  scheme: S3_joint_year_spatial_block
+  models: [ridge, xgboost]
+  seeds: [11, 22, 33, 44, 55]
+  splits: reuse_exact_frozen_s3_split_indices_from_reference_run
+  tuning: rerun_nested_tuning_on_multi_point_features
+  baseline: reuse_fold_matched_climatology_predictions_from_reference_run
+  compare_on_identical_oof_rows: true
+  weather_skill: 1_minus_mse_model_s3_over_mse_climatology_s3
+  gate:
+    direction_agreement_required: true
+    relative_skill_difference_tolerance: 0.10
+    relative_difference_denominator: absolute_representative_point_skill
+    fail_action: label_weather_skill_representation_sensitive
+
+limitations:
+  - county_geometry_vintage_differs_from_2024_representative_point_vintage
+  - simplified_boundary_is_used_only_to_keep_cardinal_offsets_inside_county
+  - this_is_not_area_weighted_or_crop_area_weighted_weather

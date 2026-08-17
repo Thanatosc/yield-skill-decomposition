@@ -1,0 +1,106 @@
+implementation_version: "0.1"
+status: frozen_before_phase2_formal_result_computation
+parent_protocol: configs/phase2_protocol_freeze_v0.1.yaml
+
+weather_access:
+  source: NASA_Earthdata_Daymet_V4R1_OPeNDAP_or_equivalent_range_addressable_official_granule
+  cmr_collection_concept_id: C2532426483-ORNL_CLOUD
+  granule_name_template: Daymet_Daily_V4R1.daymet_v4_daily_na_{variable}_{year}.nc
+  protected_download_template: https://data.ornldaac.earthdata.nasa.gov/protected/daymet/Daymet_Daily_V4R1/data/daymet_v4_daily_na_{variable}_{year}.nc
+  opendap_template: https://opendap.earthdata.nasa.gov/collections/C2532426483-ORNL_CLOUD/granules/Daymet_Daily_V4R1.daymet_v4_daily_na_{variable}_{year}.nc
+  token_environment_variable: NASA_EARTHDATA_TOKEN
+  full_granule_download_prohibited: true
+  maximum_accidental_single_download_bytes: 536870912
+  cache_policy: cache_only_requested_time_y_x_chunks
+  access_retries: 3
+
+models:
+  ridge:
+    estimator: sklearn.linear_model.Ridge
+    pipeline: [StandardScaler, Ridge]
+    parameter_grid:
+      - {alpha: 0.1}
+      - {alpha: 1.0}
+      - {alpha: 10.0}
+      - {alpha: 100.0}
+  random_forest:
+    estimator: sklearn.ensemble.RandomForestRegressor
+    parameter_grid:
+      - {n_estimators: 400, max_depth: null, min_samples_leaf: 2, max_features: 1.0}
+      - {n_estimators: 400, max_depth: 12, min_samples_leaf: 4, max_features: 0.8}
+  extra_trees:
+    estimator: sklearn.ensemble.ExtraTreesRegressor
+    parameter_grid:
+      - {n_estimators: 400, max_depth: null, min_samples_leaf: 2, max_features: 1.0}
+      - {n_estimators: 400, max_depth: 12, min_samples_leaf: 4, max_features: 0.8}
+  hist_gradient_boosting:
+    estimator: sklearn.ensemble.HistGradientBoostingRegressor
+    parameter_grid:
+      - {max_iter: 300, learning_rate: 0.05, max_leaf_nodes: 15, min_samples_leaf: 20, l2_regularization: 1.0}
+      - {max_iter: 300, learning_rate: 0.05, max_leaf_nodes: 31, min_samples_leaf: 30, l2_regularization: 5.0}
+  xgboost:
+    estimator: xgboost.XGBRegressor
+    fixed: {objective: reg:squarederror, tree_method: hist, n_jobs: 1, verbosity: 0}
+    parameter_grid:
+      - {n_estimators: 300, max_depth: 2, learning_rate: 0.05, min_child_weight: 1, subsample: 0.9, colsample_bytree: 0.9, reg_lambda: 1.0}
+      - {n_estimators: 400, max_depth: 3, learning_rate: 0.05, min_child_weight: 3, subsample: 0.9, colsample_bytree: 0.9, reg_lambda: 5.0}
+
+tuning:
+  criterion: inner_oof_mse_on_raw_yield_scale
+  scope: outer_train_only
+  inner_folds: 3
+  inner_split_by_outer_scheme:
+    S0: year_stratified_random_crossfit
+    S0_MATCHED_TO_S1: year_stratified_random_crossfit
+    S1: leave_one_year_out_subsampled_to_at_most_3_validation_years
+    S1b: expanding_origin_last_at_most_3_training_years
+    S2: leave_one_year_out_subsampled_to_at_most_3_validation_years
+    S2_MATCHED_TO_S3: leave_one_year_out_subsampled_to_at_most_3_validation_years
+    S3: joint_year_spatial_block_subsampled_to_at_most_3_nonempty_cells
+    STATE_TRANSFER: leave_one_year_out_subsampled_to_at_most_3_validation_years
+  deterministic_tie_break: first_grid_entry
+  preprocessing_scope: inner_train_only_then_outer_train_only
+  detrending_scope: inner_train_only_then_outer_train_only
+
+execution:
+  parallel_outer_folds: 4
+  parallel_model_threads_each: 1
+  persist_processed_panel: true
+  persist_weather_weight_manifest: true
+  persist_feature_manifest: true
+  persist_split_indices: true
+  persist_oof_predictions: true
+  persist_fold_metrics_tuning_and_baselines: true
+  atomic_result_directory: true
+  resume_from_completed_fold_artifacts: true
+
+missingness_sensitivity_execution:
+  status: frozen_before_formal_result_computation
+  frozen_at_local: "2026-08-13"
+  core_formal_matrix_inclusion: prohibited
+  run_as_separate_transactional_ledger: true
+  frozen_subsets:
+    - complete_counties_within_crop_state
+    - balanced_prefix_where_supported
+    - minimum_county_observations_15
+    - minimum_county_observations_20
+  reuse_primary_results_when_subset_rows_are_identical: true
+  schemes:
+    - S0_MATCHED_TO_S1
+    - S1
+    - S2
+    - S2_MATCHED_TO_S3
+    - S3
+  models: [ridge, xgboost]
+  seeds: [11, 22, 33, 44, 55]
+  unique_nonprimary_subset_panels: 13
+  planned_unit_count: 67250
+  estimated_model_fit_count: 672500
+  conflict_rule: any_seed_level_sequential_contrast_sign_change_marks_missingness_sensitive
+
+preflight:
+  test_command: .venv/Scripts/python.exe -m pytest
+  lint_new_phase2_files: true
+  minimum_free_disk_bytes: 21474836480
+  require_no_plaintext_credentials_in_configs_or_results: true
+  require_phase2_formal_confirmation_flag: true

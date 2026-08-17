@@ -1,0 +1,35 @@
+{
+  "title": "Yield Skill Decomposition",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "description": "Reproducibility code, frozen configurations, tests, compact inputs, and compact result summaries for an audit of temporal and spatial information sets in county-level machine-learning crop-yield prediction.",
+  "creators": [
+    {
+      "name": "Cai, Siyu",
+      "affiliation": "School of Computing and Artificial Intelligence, Southwest Jiaotong University",
+      "orcid": "0009-0003-3716-0008"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "crop-yield prediction",
+    "cross-validation",
+    "temporal extrapolation",
+    "spatial blocking",
+    "machine learning",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Thanatosc/yield-skill-decomposition",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.21978237",
+      "relation": "isSupplementedBy",
+      "scheme": "doi"
+    }
+  ]
+}

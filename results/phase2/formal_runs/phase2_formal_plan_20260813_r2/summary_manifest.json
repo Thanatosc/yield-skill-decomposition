@@ -1,0 +1,34 @@
+{
+  "format": "phase2-formal-summary-v1",
+  "generated_at": "2026-08-16T16:45:33.100420+00:00",
+  "fold_metric_rows": 67000,
+  "oof_prediction_rows": 1792850,
+  "artifacts": {
+    "fold_metrics.csv": {
+      "path": "fold_metrics.csv",
+      "sha256": "BD1D78F0C142074BC1CE7579CBAD63711FC064400641EFF41A56594156993F10"
+    },
+    "oof_predictions.csv.gz": {
+      "path": "oof_predictions.csv.gz",
+      "sha256": "F4D7A2FCB19B618FBE005671D09CC8EB143B2B8435C23E67EA495FF652977E27"
+    },
+    "model_scheme_summaries.csv": {
+      "path": "model_scheme_summaries.csv",
+      "sha256": "50150C3E51576348F569AFAB60C0410315D147D70578038FBCC55D137F158945"
+    },
+    "sequential_contrasts_bootstrap.csv": {
+      "path": "sequential_contrasts_bootstrap.csv",
+      "sha256": "5E303F894CB9E94B6C28DC434B113D97065FB3BCEEE73312C21267113C1D55EB"
+    },
+    "year_strata_summaries.csv": {
+      "path": "year_strata_summaries.csv",
+      "sha256": "E14DE653A56A84206B7EF4085294E283596785F9677201437B48935FED2A8C97"
+    },
+    "missingness_subset_manifest.json": {
+      "path": "missingness_subset_manifest.json",
+      "sha256": "EB2C55CCBFA011C37AB466391DC3C76F7C14732EFFB6BC6CD2C854F56DF86D67"
+    }
+  },
+  "year_strata_status": "COMPLETE_FOLD_LOCAL_OUTER_TRAIN_ONLY",
+  "missingness_sensitivity_status": "SUBSETS_AND_SEPARATE_RIDGE_XGBOOST_5_SEED_MATRIX_FROZEN"
+}

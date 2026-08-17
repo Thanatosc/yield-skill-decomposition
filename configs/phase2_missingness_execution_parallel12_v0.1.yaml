@@ -1,0 +1,12 @@
+execution_override_version: "0.1"
+status: frozen_before_phase2_missingness_r3_result_computation
+frozen_at_local: "2026-08-17"
+scope: phase2_missingness_sensitivity
+parent_implementation: configs/phase2_implementation_freeze_v0.1.yaml
+reason: user_authorized_refreeze_from_4_to_12_parallel_outer_folds
+
+execution:
+  parallel_outer_folds: 12
+  parallel_model_threads_each: 1
+
+estimated_eta_hours_range: [25, 45]

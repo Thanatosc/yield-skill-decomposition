@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the archived release and the associated paper."
+title: "Yield Skill Decomposition"
+type: software
+version: 0.1.0
+date-released: 2026-08-17
+doi: "10.5281/zenodo.21978235"
+authors:
+  - family-names: Cai
+    given-names: Siyu
+    orcid: "https://orcid.org/0009-0003-3716-0008"
+    affiliation: "School of Computing and Artificial Intelligence, Southwest Jiaotong University"
+repository-code: "https://github.com/Thanatosc/yield-skill-decomposition"
+keywords:
+  - crop-yield prediction
+  - cross-validation
+  - temporal extrapolation
+  - spatial blocking
+  - machine learning
+  - reproducibility
+license: MIT

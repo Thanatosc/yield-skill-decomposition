@@ -1,0 +1,12 @@
+fallacy,status,evidence_or_boundary
+Simpson's paradox,ADVISORY,Results are kept stratified by dataset and model; no pooled causal trend is used.
+Ecological fallacy,CHECKED_BOUNDARY,The unit is county-year and the report makes no individual-level inference.
+Berkson's paradox,ADVISORY,Missingness subsets change the analyzed population; selection effects remain a sensitivity limitation.
+Collider bias,NOT_DETECTABLE_FROM_SUMMARIES,The frozen summaries do not expose a causal adjustment graph.
+Base-rate neglect,NOT_APPLICABLE,"No sensitivity, specificity, PPV, or NPV is reported."
+Regression to the mean,NOT_APPLICABLE,"This is blocked out-of-sample prediction, not an extreme-group pre/post intervention."
+Survivorship bias,CHECKED,No participant attrition process exists; subset retention is reported as missingness sensitivity.
+Look-elsewhere effect,CAUTION,Three frozen contrasts are primary; the 390-cell sensitivity matrix is descriptive and must not be mined for significance.
+Garden of forking paths,CAUTION,"Execution and seeds are frozen, but confirmatory claims must remain limited to the preregistered contrasts."
+Correlation != causation,CAUTION,The county panel is observational; predictive error differences are not causal effects of weather.
+Reverse causality,CAUTION,"Temporal feature windows support prediction, not identification of a one-way causal mechanism."

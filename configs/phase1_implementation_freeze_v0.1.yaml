@@ -1,0 +1,124 @@
+implementation_version: "0.1"
+status: frozen_before_formal_result_computation
+frozen_at_local: "2026-08-12"
+parent_protocol: configs/phase1_kill_test.yaml
+
+panel:
+  target_column: yield
+  row_id: county_fips_year
+  observed_targets_only: true
+  target_imputation: prohibited
+
+features:
+  intent: deliberately_small_weather_only_kill_test_feature_set
+  excluded:
+    - county_fips_one_hot
+    - crd_one_hot
+    - historical_yield_lags
+    - target_derived_trend_features
+  temporal:
+    - calendar_year
+  static_coordinates:
+    - latitude
+    - longitude
+  daymet_windows:
+    - name: early
+      yday: [91, 151]
+    - name: vegetative
+      yday: [152, 212]
+    - name: reproductive
+      yday: [213, 273]
+    - name: late
+      yday: [274, 304]
+  daymet_aggregations:
+    prcp: sum
+    tmax: mean
+    tmin: mean
+    srad: mean
+    vp: mean
+    dayl: mean
+    swe: mean
+  derived:
+    - name: gdd_base10_cap30
+      daily_formula: max((min(tmax, 30) + max(tmin, 10)) / 2 - 10, 0)
+      aggregation: sum_by_window
+    - name: extreme_heat_days_tmax_ge_35
+      daily_formula: indicator(tmax >= 35)
+      aggregation: sum_by_window
+  missing_weather_policy: fail_closed_no_imputation
+
+models:
+  ridge:
+    estimator: sklearn.linear_model.Ridge
+    pipeline:
+      - StandardScaler
+      - Ridge
+    alpha_grid: [0.1, 1.0, 10.0, 100.0]
+  xgboost:
+    estimator: xgboost.XGBRegressor
+    objective: reg:squarederror
+    tree_method: hist
+    n_jobs: 1
+    parameter_grid:
+      - {n_estimators: 200, max_depth: 2, learning_rate: 0.05, min_child_weight: 1, subsample: 0.9, colsample_bytree: 0.9, reg_lambda: 1.0}
+      - {n_estimators: 300, max_depth: 3, learning_rate: 0.05, min_child_weight: 1, subsample: 0.9, colsample_bytree: 0.9, reg_lambda: 1.0}
+      - {n_estimators: 200, max_depth: 2, learning_rate: 0.10, min_child_weight: 3, subsample: 0.9, colsample_bytree: 0.9, reg_lambda: 5.0}
+
+tuning:
+  criterion: inner_oof_mse
+  scope: outer_train_only
+  deterministic_tie_break: first_grid_entry
+  inner_folds: 3
+  inner_split_by_outer_scheme:
+    S0: year_stratified_random_crossfit
+    S1: leave_one_year_out_subsampled_to_at_most_3_validation_years
+    S1b: expanding_origin_last_at_most_3_training_years
+    S2: leave_one_year_out_subsampled_to_at_most_3_validation_years
+    S3: joint_year_spatial_block_subsampled_to_at_most_3_nonempty_cells
+  preprocessing_fit_scope: inner_train_only
+  detrending_fit_scope: inner_train_only_for_tuning_outer_train_only_for_final_fit
+
+matched_contrasts:
+  S0_vs_S1:
+    test_rows: identical_observed_panel_rows
+    matched_S0_training_size: per_test_year_equal_to_corresponding_S1_outer_train_size
+    matched_S0_test_partition: five_random_within_year_groups
+    matched_S0_training_sampling: include_all_non_test_same_year_rows_then_seed_deterministic_year_stratified_sample_from_other_years_without_replacement
+    hyperparameter_selection: nested_within_each_matched_outer_train
+  S1_vs_S3:
+    test_rows: identical_observed_panel_rows
+    matched_S1_training_size: per_year_x_crd_test_cell_equal_to_corresponding_S3_outer_train_size
+    matched_S1_training_sampling: seed_deterministic_year_stratified_without_replacement
+    hyperparameter_selection: nested_within_each_matched_outer_train
+
+sensitivity_scope:
+  primary:
+    schemes: [S0, S0_matched_to_S1, S1, S1b, S2, S3, S1_matched_to_S3]
+  complete_counties_all_years:
+    purpose: missing_target_direction_check
+    schemes: [S0_matched_to_S1, S1, S3, S1_matched_to_S3]
+  balanced_prefix_all_counties:
+    purpose: missing_target_direction_check
+    schemes: [S0_matched_to_S1, S1, S3, S1_matched_to_S3]
+
+bootstrap:
+  replicates: 2000
+  unit: county
+  paired_across_compared_predictions: true
+  interval: percentile_95
+  seed_offset: 100000
+
+decision:
+  aggregation: evaluate_each_model_and_gap_separately
+  seed_summary: arithmetic_mean_of_seed_level_relative_mse_gaps
+  direction_stability: positive_gap_in_at_least_four_of_five_seeds
+  overall_go: at_least_one_model_x_gap_meets_both_five_percent_and_direction_rules
+
+execution:
+  parallel_outer_folds: 4
+  persist_processed_panel: true
+  persist_feature_manifest: true
+  persist_split_indices: true
+  persist_oof_predictions: true
+  persist_fold_metrics_and_tuning: true
+  formal_results_must_not_be_read_before_this_file_exists: true

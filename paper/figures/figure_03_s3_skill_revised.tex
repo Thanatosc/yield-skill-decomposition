@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{iacorn}{HTML}{0077BB}
+\definecolor{iasoy}{HTML}{33BBEE}
+\definecolor{ilcorn}{HTML}{009988}
+\definecolor{ilsoy}{HTML}{EE7733}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small]
+\node[anchor=west,font=\bfseries] at (0,8.2) {Figure 3};
+\node[anchor=west,font=\itshape] at (0,7.75) {Strict-protocol performance across the frozen model pool};
+\begin{groupplot}[
+  group style={group size=1 by 2,vertical sep=0.65cm},
+  width=19cm,height=6.2cm,
+  ybar,/pgf/bar width=4.5pt,
+  ymin=0,ymax=0.55,
+  symbolic x coords={Ridge,RF,ET,HGB,XGB},
+  xtick=data,
+  ymajorgrids=true,
+  grid style={gray!25},
+  axis line style={black!65},
+  tick style={black!65},
+  legend style={draw=none,at={(0.5,1.18)},anchor=south,legend columns=4},
+]
+\nextgroupplot[ylabel={Mean S3 $R^2$},xticklabels={}]
+\addplot[fill=iacorn,draw=black!60] coordinates {(Ridge,0.212982) (RF,0.318586) (ET,0.344568) (HGB,0.344456) (XGB,0.372304)};
+\addplot[fill=iasoy,draw=black!60] coordinates {(Ridge,0.436717) (RF,0.375816) (ET,0.419696) (HGB,0.387212) (XGB,0.405012)};
+\addplot[fill=ilcorn,draw=black!60] coordinates {(Ridge,0.334061) (RF,0.382528) (ET,0.378433) (HGB,0.430407) (XGB,0.382736)};
+\addplot[fill=ilsoy,draw=black!60] coordinates {(Ridge,0.441212) (RF,0.352254) (ET,0.390978) (HGB,0.391061) (XGB,0.376127)};
+\legend{Iowa corn,Iowa soybeans,Illinois corn,Illinois soybeans}
+\nextgroupplot[
+  ylabel={Mean S3 feature-set skill},
+  xticklabels={Ridge,Random forest,Extra trees,Hist. grad. boosting,XGBoost},
+  x tick label style={rotate=18,anchor=east},
+]
+\addplot[fill=iacorn,draw=black!60] coordinates {(Ridge,0.275983) (RF,0.373133) (ET,0.397035) (HGB,0.396932) (XGB,0.422551)};
+\addplot[fill=iasoy,draw=black!60] coordinates {(Ridge,0.476947) (RF,0.420396) (ET,0.461142) (HGB,0.430978) (XGB,0.447507)};
+\addplot[fill=ilcorn,draw=black!60] coordinates {(Ridge,0.393658) (RF,0.437788) (ET,0.434059) (HGB,0.481383) (XGB,0.437977)};
+\addplot[fill=ilsoy,draw=black!60] coordinates {(Ridge,0.493187) (RF,0.412505) (ET,0.447627) (HGB,0.447701) (XGB,0.434156)};
+\end{groupplot}
+\node[anchor=north west,text width=19cm,font=\scriptsize] at (0,-6.55) {Note. Bars are means over five protocol-frozen seeds. The feature set contains 28 weather summaries plus calendar year, latitude, and longitude. Under S3, skill is relative to the global outer-training mean.};
+\end{tikzpicture}
+\end{document}
