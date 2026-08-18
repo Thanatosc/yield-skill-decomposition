@@ -37,7 +37,7 @@ paper/figures/                   canonical figures and retained figure sources
 paper/supplement/                frozen supplementary result tables
 ```
 
-Internal manuscript drafts, review records, caches, credentials, raw downloads, superseded runs, and multi-gigabyte fold artifacts are excluded from Git. The complete frozen final-run artifacts, including row-level predictions and ledgers, are archived separately on Zenodo. The reserved software DOI is [10.5281/zenodo.21978235](https://doi.org/10.5281/zenodo.21978235), and the reserved dataset DOI is [10.5281/zenodo.21978237](https://doi.org/10.5281/zenodo.21978237). The DOI links will resolve after the author publishes the prepared records.
+Internal manuscript drafts, review records, caches, credentials, raw downloads, superseded runs, and multi-gigabyte fold artifacts are excluded from Git. The complete frozen final-run artifacts, including row-level predictions and ledgers, are archived separately on Zenodo. The published software version DOI is [10.5281/zenodo.21978235](https://doi.org/10.5281/zenodo.21978235), and the published dataset version DOI is [10.5281/zenodo.21978237](https://doi.org/10.5281/zenodo.21978237).
 
 ## Installation and tests
 
@@ -72,7 +72,7 @@ Use [CITATION.cff](CITATION.cff) for author metadata and the software citation. 
 
 ## License
 
-Source code is released under the MIT License. The derived processed data and result artifacts are prepared for release under CC BY 4.0. Raw upstream USDA, Daymet, and Census downloads are not redistributed.
+Source code is released under the MIT License. The derived processed data and result artifacts are released under CC BY 4.0. Raw upstream USDA, Daymet, and Census downloads are not redistributed.
 
 ## Author
 
