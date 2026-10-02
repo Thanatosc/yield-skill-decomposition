@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite these version identifiers once the corresponding Zenodo records are public."
+title: "Yield Skill Decomposition: training-coverage and trend-estimator extension"
+type: software
+version: 0.2.0
+doi: "10.5281/zenodo.23102227"
+authors:
+  - family-names: Cai
+    given-names: Siyu
+    orcid: "https://orcid.org/0009-0003-3716-0008"
+repository-code: "https://github.com/Thanatosc/yield-skill-decomposition"
+license: MIT
+references:
+  - type: data
+    title: "Frozen crop-yield experiment artifacts: training-coverage and trend-estimator extension"
+    doi: "10.5281/zenodo.23102228"
+    authors:
+      - family-names: Cai
+        given-names: Siyu

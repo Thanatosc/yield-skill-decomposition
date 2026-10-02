@@ -1,0 +1,114 @@
+[
+  {
+    "source": "yield-skill-decomposition/src/detrend/trend.py",
+    "source_sha256": "2350a4ef579afd2b74afa2e2c68025013ba046b7fd716cfe706a5f02e2b9f0cd",
+    "symbol": "TrendFitError",
+    "original_start_line": 12,
+    "original_end_line": 13,
+    "excerpt_sha256": "cc3933ca1798b45aa5efdc4e5005e9bb9f35820774dc833a431087a67d2e19fe"
+  },
+  {
+    "source": "yield-skill-decomposition/src/detrend/trend.py",
+    "source_sha256": "2350a4ef579afd2b74afa2e2c68025013ba046b7fd716cfe706a5f02e2b9f0cd",
+    "symbol": "_fit_line",
+    "original_start_line": 16,
+    "original_end_line": 24,
+    "excerpt_sha256": "c3d4058626bb5571af4a0f02d9c342a0074250a44a5caa91c9dcf85943746059"
+  },
+  {
+    "source": "yield-skill-decomposition/src/detrend/trend.py",
+    "source_sha256": "2350a4ef579afd2b74afa2e2c68025013ba046b7fd716cfe706a5f02e2b9f0cd",
+    "symbol": "TrendModel",
+    "original_start_line": 27,
+    "original_end_line": 98,
+    "excerpt_sha256": "f140d368c27ebe2b7e44665cb907db5e3b197d8dd418fad7bbca3a58344be247"
+  },
+  {
+    "source": "yield-skill-decomposition/src/detrend/trend.py",
+    "source_sha256": "2350a4ef579afd2b74afa2e2c68025013ba046b7fd716cfe706a5f02e2b9f0cd",
+    "symbol": "fit_trend_model",
+    "original_start_line": 101,
+    "original_end_line": 155,
+    "excerpt_sha256": "bc0a0091a80294805890229e9a0c295a59da725bee3e2ca46374bd67215b2a12"
+  },
+  {
+    "source": "yield-skill-decomposition/src/models/phase2.py",
+    "source_sha256": "168c817ceac3ff7fd677767208dd0e5b2e57b3d4bc58778ad3e307d8150fc15a",
+    "symbol": "make_estimator",
+    "original_start_line": 47,
+    "original_end_line": 68,
+    "excerpt_sha256": "2d50d34ce844a786d7bd6008ea145e9da228e3e40f278fd64473fe00231b8c73"
+  },
+  {
+    "source": "artifacts/training_availability_20261002/experiment.py",
+    "source_sha256": "f069ab2608731bc130765a8213b7ccf2a3cbf0c3eecd05830d1952e807846843",
+    "symbol": "canonical",
+    "original_start_line": 41,
+    "original_end_line": 42,
+    "excerpt_sha256": "12e1bcc7474b001c977f664dfed4e7b4ba1c18f918463983236a9bb5e1739166"
+  },
+  {
+    "source": "artifacts/training_availability_20261002/experiment.py",
+    "source_sha256": "f069ab2608731bc130765a8213b7ccf2a3cbf0c3eecd05830d1952e807846843",
+    "symbol": "priority_seed",
+    "original_start_line": 88,
+    "original_end_line": 89,
+    "excerpt_sha256": "6326cbf3900a9604eb42e2c7a4e6d1a8e16847981601779ec7927a0598024a21"
+  },
+  {
+    "source": "artifacts/training_availability_20261002/experiment.py",
+    "source_sha256": "f069ab2608731bc130765a8213b7ccf2a3cbf0c3eecd05830d1952e807846843",
+    "symbol": "selected_positions",
+    "original_start_line": 92,
+    "original_end_line": 105,
+    "excerpt_sha256": "1e026c58fae0a8934e751e5ee43df869fb511ea8d73a844f542e324f96f43dd8"
+  },
+  {
+    "source": "artifacts/training_availability_20261002/experiment.py",
+    "source_sha256": "f069ab2608731bc130765a8213b7ccf2a3cbf0c3eecd05830d1952e807846843",
+    "symbol": "frames",
+    "original_start_line": 108,
+    "original_end_line": 116,
+    "excerpt_sha256": "9aa66129130f39421f2e51e34472077a93a95c5225a9e1bc0925ada9d5e8de33"
+  },
+  {
+    "source": "artifacts/training_availability_robustness_20261002/robustness.py",
+    "source_sha256": "bf72d9143cc0ece39ec94bb55b7a71e244b1c880731ef89dc6b20f171546d753",
+    "symbol": "candidate_for",
+    "original_start_line": 58,
+    "original_end_line": 60,
+    "excerpt_sha256": "03c6c9f440b86320c80c3089b523931899e5cdccab223fae72b4ab132921608c"
+  },
+  {
+    "source": "artifacts/training_availability_robustness_20261002/robustness.py",
+    "source_sha256": "bf72d9143cc0ece39ec94bb55b7a71e244b1c880731ef89dc6b20f171546d753",
+    "symbol": "pair_predictions",
+    "original_start_line": 63,
+    "original_end_line": 78,
+    "excerpt_sha256": "9d4a3bcc2e1c73f6a151d6e7c210fdb4e0706503244402155e80a487b9e6a5d1"
+  },
+  {
+    "source": "artifacts/training_availability_robustness_20261002/robustness.py",
+    "source_sha256": "bf72d9143cc0ece39ec94bb55b7a71e244b1c880731ef89dc6b20f171546d753",
+    "symbol": "fit_tuning",
+    "original_start_line": 81,
+    "original_end_line": 119,
+    "excerpt_sha256": "0938892a75254c21823d9161e0fa0fa20220fb7b0cf6101d0afae1279d2370f1"
+  },
+  {
+    "source": "artifacts/trend_estimator_20261002/trend_runner.py",
+    "source_sha256": "02ac7b573517e2dee4a56a2439eb0fbecfd41ee501ea9cdddf149f331ffd9efe",
+    "symbol": "global_values",
+    "original_start_line": 48,
+    "original_end_line": 52,
+    "excerpt_sha256": "c7695334d15dfecc3958d833c67b754a3a5795cd1568ba079cff5198f853d769"
+  },
+  {
+    "source": "artifacts/trend_estimator_20261002/trend_runner.py",
+    "source_sha256": "02ac7b573517e2dee4a56a2439eb0fbecfd41ee501ea9cdddf149f331ffd9efe",
+    "symbol": "global_predictions",
+    "original_start_line": 54,
+    "original_end_line": 68,
+    "excerpt_sha256": "824564b14f553434d08770a6455197e8a544a6cffcd45a632cdcb481255e31f8"
+  }
+]

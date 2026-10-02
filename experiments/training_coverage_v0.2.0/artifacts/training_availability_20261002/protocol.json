@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "status": "exploratory_followup_fixed_before_new_fit",
+  "date": "2026-10-02",
+  "panel_sha256": "A73E4DD4CC3A66592EB2E89430FA20C869FEB5FE95CF206485D2493BD83C2681",
+  "datasets": ["ia_corn", "ia_soybeans", "il_corn", "il_soybeans"],
+  "training_start_year": 2000,
+  "test_years": [2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],
+  "retained_fractions": [0.5,0.8],
+  "mask_mechanisms": ["random_rows", "county_history", "year_history"],
+  "mask_seeds": [11,22,33,44,55],
+  "model_seed": 11,
+  "models": {
+    "ridge": {"alpha": 1.0},
+    "xgboost": {"n_estimators": 300, "max_depth": 2, "learning_rate": 0.05, "min_child_weight": 1, "subsample": 1.0, "colsample_bytree": 1.0, "reg_lambda": 1.0}
+  },
+  "detrending": [false,true],
+  "minimum_county_trend_observations": 2,
+  "pilot_test_years": [2010,2017,2024],
+  "pilot_mask_seeds": [11,22,33],
+  "workers": 4,
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261002,
+  "year_block_length": 3,
+  "screening_effect_fraction_of_full_raw_mse": 0.05,
+  "auto_expand_runtime_limit_minutes": 30,
+  "planned_units": 1860,
+  "planned_fits": 7440,
+  "pilot_units": 228,
+  "pilot_fits": 912
+}

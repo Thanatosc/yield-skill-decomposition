@@ -2,6 +2,12 @@
 
 Reproducibility repository for the study *Auditing Information Sets in Machine-Learning Crop-Yield Prediction: Temporal, Spatial, and Weather Skill Across Two States and Two Crops*.
 
+## Training-coverage and trend-estimator extension
+
+The follow-up study *Training coverage and trend estimation jointly shape county-level crop-yield prediction* is implemented in [experiments/training_coverage_v0.2.0](experiments/training_coverage_v0.2.0/README.md). It compares raw-yield, county-linear and global-linear pipelines under exact-count training masks and strictly forward evaluation. The compact code includes a no-fit numerical replay and an explicit opt-in fitting adapter; input data and prediction checkpoints are distributed through the matching Zenodo data version.
+
+Version 0.2.0 is being prepared in the existing Zenodo series: software DOI `10.5281/zenodo.23102227`, data DOI `10.5281/zenodo.23102228`. These are reserved identifiers, not a claim that the drafts are public. Follow the extension README for the matching files and run commands. The new intervals are exploratory and conditional on existing predictions and masks; the historical calibration used pre-mask history. The original version 0.1.0 results and citations below remain unchanged.
+
 ## Study purpose
 
 The project measures how apparent county-level crop-yield prediction skill changes when the permitted information set is made progressively stricter. Four Iowa and Illinois corn and soybean panels from 2000-2024 are evaluated with five model classes and five protocol-frozen seeds.
