@@ -6,7 +6,7 @@ Reproducibility repository for the study *Auditing Information Sets in Machine-L
 
 The follow-up study *Training coverage and trend estimation jointly shape county-level crop-yield prediction* is implemented in [experiments/training_coverage_v0.2.0](experiments/training_coverage_v0.2.0/README.md). It compares raw-yield, county-linear and global-linear pipelines under exact-count training masks and strictly forward evaluation. The compact code includes a no-fit numerical replay and an explicit opt-in fitting adapter; input data and prediction checkpoints are distributed through the matching Zenodo data version.
 
-Version 0.2.0 is being prepared in the existing Zenodo series: software DOI `10.5281/zenodo.23102227`, data DOI `10.5281/zenodo.23102228`. These are reserved identifiers, not a claim that the drafts are public. Follow the extension README for the matching files and run commands. The new intervals are exploratory and conditional on existing predictions and masks; the historical calibration used pre-mask history. The original version 0.1.0 results and citations below remain unchanged.
+Version 0.2.0 is published in the existing Zenodo series: [software DOI 10.5281/zenodo.23102227](https://doi.org/10.5281/zenodo.23102227) and [data DOI 10.5281/zenodo.23102228](https://doi.org/10.5281/zenodo.23102228). Public record access and uploaded-file checksums have been verified. Follow the extension README for the matching files and run commands. The new intervals are exploratory and conditional on existing predictions and masks; the historical calibration used pre-mask history. The original version 0.1.0 results and citations below remain unchanged.
 
 ## Study purpose
 
